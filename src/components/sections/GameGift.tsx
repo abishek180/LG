@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -12,27 +12,13 @@ const ConsoleScene = dynamic(() => import("@/components/three/ConsoleScene"), { 
 /** PS5 + GTA 6 thank-you, then the long-distance "I miss you". */
 export default function GameGift() {
   const root = useRef<HTMLElement>(null);
-  const [mount3D, setMount3D] = useState(false);
 
-  // Load the 3D bundle only when she's getting close
+  // 3D scene mounts immediately so it warms up behind the preloader
+  // (it stops rendering by itself while off-screen).
   useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setMount3D(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "150% 0px" },
-    );
-    io.observe(root.current!);
-
     const onMove = (e: PointerEvent) => (consoleState.pointerX = (e.clientX / window.innerWidth) * 2 - 1);
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("pointermove", onMove);
-    };
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
   useGSAP(
@@ -93,7 +79,7 @@ export default function GameGift() {
       </div>
 
       {/* 3D console + game */}
-      <div className="gg-canvas absolute inset-0 z-10">{mount3D && <ConsoleScene />}</div>
+      <div className="gg-canvas absolute inset-0 z-10"><ConsoleScene /></div>
 
       {/* night overlay for the long-distance part */}
       <div className="gg-night pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(70%_60%_at_50%_40%,rgba(10,26,92,0.6),#040a2c_80%)] opacity-0">

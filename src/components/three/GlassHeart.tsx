@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
+import WarmUp from "./WarmUp";
+import { markLoaded } from "@/lib/loading";
 import { Environment, Float, Lightformer, PerformanceMonitor } from "@react-three/drei";
 
 /** Shared, mutable values written by GSAP and read every frame. */
@@ -84,6 +86,8 @@ function Heart({ lite }: { lite: boolean }) {
 export default function GlassHeart() {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  // Render until warmed up (even off-screen) so the preloader can wait for it
+  const [warm, setWarm] = useState(true);
   const [lite] = useState(
     () => typeof window !== "undefined" && (window.matchMedia("(max-width: 768px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4),
   );
@@ -100,13 +104,14 @@ export default function GlassHeart() {
     <div ref={wrap} className="h-full w-full">
       <Canvas
         dpr={dpr}
-        frameloop={visible ? "always" : "never"}
+        frameloop={warm || visible ? "always" : "never"}
         camera={{ position: [0, 0, 7], fov: 35 }}
         gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
       >
         {/* Drop resolution automatically if the device can't hold the frame rate */}
         <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(lite ? 1.25 : 1.75)} />
+        <WarmUp onReady={() => { markLoaded("heart3d"); setWarm(false); }} />
         <ambientLight intensity={0.4} />
         <directionalLight position={[3, 4, 5]} intensity={2} color="#ffffff" />
         <pointLight position={[-4, -2, 3]} intensity={30} color="#7cc4ff" />

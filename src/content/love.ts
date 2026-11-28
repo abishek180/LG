@@ -122,6 +122,20 @@ export const gift = {
   outroJoke: "…at the store. Because you still have to buy it and gift it to me. Thank you in advance, darling. 😌",
 };
 
+/** Two characters run toward each other: Chennai ↔ Kanyakumari */
+export const meet = {
+  her: { name: "Chellakutty", city: "Chennai" },
+  me: { name: "Me", city: "Kanyakumari" },
+  km: 900,
+  lines: [
+    "900 km between Chennai and Kanyakumari.",
+    "Too far to hug. Never too far to love.",
+    "Every call, every text, every \"good night\"… brings us a little closer.",
+  ],
+  final: "We will meet soon, my Chellakutty 💙",
+  sub: "And when we do, I'm never letting go.",
+};
+
 /** Xbox Series X 2027 "wishlist" section */
 export const xbox = {
   kicker: "Next quest · Loading 2027",

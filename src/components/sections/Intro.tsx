@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { her } from "@/content/love";
+import { LOADED_EVENT } from "@/lib/loading";
 
 /** "Is this Anusree?" gate: locks scroll until she taps in. */
 export default function Intro() {
@@ -22,7 +23,12 @@ export default function Intro() {
   useGSAP(
     () => {
       gsap.to(".intro-heart", { scale: 1.18, duration: 0.42, repeat: -1, yoyo: true, ease: "power1.inOut", repeatDelay: 0.5 });
-      gsap.from(".intro-line", { y: 40, opacity: 0, stagger: 0.12, duration: 1, ease: "power3.out", delay: 0.2 });
+      // Entrance waits for the preloader's heart reveal
+      const lines = gsap.from(".intro-line", { y: 40, opacity: 0, stagger: 0.12, duration: 1, ease: "power3.out", paused: true });
+      const play = () => lines.play();
+      if (window.__loveLoaded) play();
+      else window.addEventListener(LOADED_EVENT, play, { once: true });
+      return () => window.removeEventListener(LOADED_EVENT, play);
     },
     { scope: root },
   );

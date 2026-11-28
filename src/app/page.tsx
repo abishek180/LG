@@ -10,14 +10,17 @@ import Promises from "@/components/sections/Promises";
 import Letter from "@/components/sections/Letter";
 import GameGift from "@/components/sections/GameGift";
 import XboxWish from "@/components/sections/XboxWish";
+import MeetSoon from "@/components/sections/MeetSoon";
 import Finale from "@/components/sections/Finale";
 import HeartHUD from "@/components/ui/HeartHUD";
 import CursorHearts from "@/components/ui/CursorHearts";
 import RotateHint from "@/components/ui/RotateHint";
+import Preloader from "@/components/ui/Preloader";
 
 export default function Home() {
   return (
     <main className="relative w-full">
+      <Preloader />
       <Intro />
       <HeartHUD />
       <CursorHearts />
@@ -32,6 +35,7 @@ export default function Home() {
       <MemoryMatch />
       <Promises />
       <GameGift />
+      <MeetSoon />
       <XboxWish />
       <Letter />
       <Finale />

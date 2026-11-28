@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
+import WarmUp from "./WarmUp";
+import { markLoaded } from "@/lib/loading";
 import { Environment, Float, Lightformer, PerformanceMonitor, RoundedBox, Sparkles } from "@react-three/drei";
 
 /** Written by the section's ScrollTrigger, read every frame. */
@@ -206,6 +208,8 @@ function Scene({ lite }: { lite: boolean }) {
 export default function ConsoleScene() {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // Render until warmed up (even off-screen) so the preloader can wait for it
+  const [warm, setWarm] = useState(true);
   const [lite] = useState(
     () => typeof window !== "undefined" && (window.matchMedia("(max-width: 768px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4),
   );
@@ -221,12 +225,13 @@ export default function ConsoleScene() {
     <div ref={wrap} className="h-full w-full">
       <Canvas
         dpr={dpr}
-        frameloop={visible ? "always" : "never"}
+        frameloop={warm || visible ? "always" : "never"}
         camera={{ position: [0, 0.3, 9], fov: 35 }}
         gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
       >
         <PerformanceMonitor onDecline={() => setDpr(1)} />
+        <WarmUp onReady={() => { markLoaded("console3d"); setWarm(false); }} />
         <ambientLight intensity={0.35} />
         <directionalLight position={[4, 6, 6]} intensity={2.2} />
         <pointLight position={[-3, 1, 3]} intensity={25} color="#3d8bff" />
