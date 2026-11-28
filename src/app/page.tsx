@@ -35,10 +35,10 @@ export default function Home() {
       <MemoryMatch />
       <Promises />
       <GameGift />
-      <MeetSoon />
       <XboxWish />
       <Letter />
       <Finale />
+      <MeetSoon />
     </main>
   );
 }
