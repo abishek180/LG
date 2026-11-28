@@ -1,0 +1,155 @@
+// ─────────────────────────────────────────────────────────────
+//  ALL the words on the website live here. Edit freely 💙
+// ─────────────────────────────────────────────────────────────
+
+export const her = {
+  name: "Anusree",
+  nicknames: ["Chellakutty", "Bujjukutty", "Darling", "Boobie"],
+};
+
+/** Hanging ID badges (Nicknames section) */
+export const badges = [
+  {
+    name: "Chellakutty",
+    role: "Chief Cuteness Officer",
+    clearance: "Unlimited hugs",
+    note: "Used when you're being too cute to handle",
+  },
+  {
+    name: "Bujjukutty",
+    role: "Head of Making Me Smile",
+    clearance: "All-day cuddles",
+    note: "Used when I want to squeeze your cheeks",
+  },
+  {
+    name: "Darling",
+    role: "Owner of My Heart™",
+    clearance: "Lifetime access",
+    note: "Used when I'm being smooth (I'm always smooth)",
+  },
+  {
+    name: "Boobie",
+    role: "Professional Cuddle Partner",
+    clearance: "Top secret 🤫",
+    note: "Used when nobody else is listening",
+  },
+];
+
+/** Reasons I'm obsessed with you */
+export const reasons = [
+  { n: "01", title: "You're unreal gorgeous", body: "Head to toe, every single inch of you. I'm honestly obsessed and I'm not even sorry." },
+  { n: "02", title: "You treat me like your baby", body: "The way you pamper me, feed me, scold me, fix me. I'm a grown man and I'm your baby. Proudly." },
+  { n: "03", title: "You're my second mother", body: "You care for me the way only a mother does. That kind of love? Nobody else on earth gives me that." },
+  { n: "04", title: "Those eyes", body: "One look from you and my whole brain goes blank. (There's a whole section about this. Keep scrolling.)" },
+  { n: "05", title: "Obsessed is an understatement", body: "I think about you when I wake up, when I eat, when I sleep. My phone's screen time is 90% you." },
+  { n: "06", title: "Your angry face", body: "You get mad at me and somehow you're still the cutest thing I've ever seen. How is that legal?" },
+  { n: "07", title: "You make home feel like a person", body: "Wherever you are, that's where I want to be. That's home now." },
+  { n: "08", title: "You chose me", body: "Out of everyone in the world, you picked me. I'll spend my whole life making sure you never regret it." },
+];
+
+/** Dedicated eyes section */
+export const eyesLines = [
+  "I've seen oceans.",
+  "I've seen stars.",
+  "Nothing comes close",
+  "to the way your eyes look at me.",
+];
+
+/** Funny quiz: every road leads to "you love me" */
+export type QuizOption = { label: string; correct: boolean; reply: string; runaway?: boolean };
+export const quiz: { q: string; options: QuizOption[] }[] = [
+  {
+    q: "Do you love me?",
+    options: [
+      { label: "Yes 💙", correct: true, reply: "You don't have an option. You only have one choice: love me. 😌" },
+      { label: "Yes 💙", correct: true, reply: "You don't have an option. You only have one choice: love me. 😌" },
+    ],
+  },
+  {
+    q: "Who is your baby?",
+    options: [
+      { label: "You 👶", correct: true, reply: "Correct! Your one and only baby. No refunds. 🍼" },
+      { label: "Only you 👶", correct: true, reply: "Correct! Your one and only baby. No refunds. 🍼" },
+    ],
+  },
+  {
+    q: "How much do you love me?",
+    options: [
+      { label: "A lot", correct: false, reply: "\"A lot\"?? Wrong. Try again but with more love. 😤" },
+      { label: "Infinity", correct: false, reply: "Close… but I love you more than infinity, so you have to match. 🙄" },
+      { label: "Infinity + 1", correct: true, reply: "PERFECT. That's my girl. 💙" },
+    ],
+  },
+  {
+    q: "Will you stay with me forever?",
+    options: [
+      { label: "Yes, forever 💍", correct: true, reply: "Good. Because I wasn't going to let you go anyway. 🔒" },
+      { label: "No", correct: false, runaway: true, reply: "How did you even click that? 😳" },
+    ],
+  },
+  {
+    q: "If I'm angry, what will you do?",
+    options: [
+      { label: "Kiss you 😘", correct: true, reply: "…I'm not angry anymore. Never was. 🥹" },
+      { label: "Hug you 🤗", correct: true, reply: "…I'm not angry anymore. Never was. 🥹" },
+      { label: "Both, obviously", correct: true, reply: "Genius answer. 10/10. I'm melting. 🫠" },
+    ],
+  },
+];
+
+/** Promises shown as "Life With Me" control centre */
+export const promises = [
+  { label: "Happiness", value: "Forever ON", detail: "I'll keep you happy. Every day. Forever." },
+  { label: "Luxury Mode", value: "Enabled", detail: "I'll give you the luxury life you deserve, my queen." },
+  { label: "Pampering", value: "Max", detail: "You take care of me like a baby. Now it's my turn too." },
+  { label: "Loyalty", value: "100%", detail: "Only you. Always you. Nobody else even exists." },
+];
+
+/** PS5 + GTA 6 gift section (+ long distance) */
+export const gift = {
+  achievement: "Childhood dream: completed",
+  thanks: [
+    "This year, you gave me a PS5.",
+    "…and GTA 6. 🎮",
+    "Thank you for making my childhood dream come true.",
+    "But the best thing I've ever unlocked is you.",
+  ],
+  distance: [
+    "Miles between us, but you're always my Player 2.",
+    "I miss you so much, Chellakutty. Every mission feels empty without you next to me.",
+  ],
+  outro: "Come home soon. The second controller is waiting for you… 🎮💙",
+  outroJoke: "…at the store. Because you still have to buy it and gift it to me. Thank you in advance, darling. 😌",
+};
+
+/** Xbox Series X 2027 "wishlist" section */
+export const xbox = {
+  kicker: "Next quest · Loading 2027",
+  title: ["Next level:", "2027"],
+  lines: [
+    "No pressure, Chellakutty…",
+    "but I'm expecting an Xbox Series X in 2027. 😇",
+    "This is not a hint. This is a very loud, very clear, very official hint.",
+  ],
+  wishlist: [
+    { item: "PS5", done: true },
+    { item: "GTA 6", done: true },
+    { item: "Second controller (you know why 😏)", done: false },
+    { item: "Xbox Series X · 2027", done: false },
+  ],
+  terms: "*Terms & conditions: gift must be delivered in person, with a hug. Shipping not accepted.",
+};
+
+/** The love letter revealed after all 3 games */
+export const letter = {
+  greeting: "My Chellakutty,",
+  paragraphs: [
+    "If you're reading this, it means you won every game. Of course you did. You already won the biggest one: my heart, completely, a long time ago.",
+    "I don't know how to explain what you are to me. You're my girlfriend, my best friend, my safe place, and somehow, my second mother. The way you care for me, the way you scold me and then feed me, the way you look at me like I'm your baby… nobody has ever loved me like that.",
+    "And your eyes, Chellakutty. I could write a hundred letters about your eyes and still not get it right. When you look at me, the whole world goes quiet.",
+    "So here's my promise, written down so you can hold me to it: I will keep you happy, forever. I will work every single day to give you the luxury life you deserve. And on the days I mess up, I'll still be right here, loving you louder.",
+    "You're my Bujjukutty, my Darling, my Boobie, my everything.",
+  ],
+  signoff: "Forever yours,",
+  signature: "Your Baby 💙",
+};

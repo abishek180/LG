@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { heartState } from "@/components/three/GlassHeart";
+import { her } from "@/content/love";
+
+const GlassHeart = dynamic(() => import("@/components/three/GlassHeart"), { ssr: false });
+
+/** Giant condensed name behind a 3D glass heart (clip 4 + image 1). */
+export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+  // Pointer tilts the heart
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      heartState.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      heartState.pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  useGSAP(
+    () => {
+      // Load-in: plays when she passes the intro gate
+      // Intro animates the INNER span; scroll animates the OUTER span, so the two never fight.
+      const intro = gsap
+        .timeline({
+          paused: true,
+          // after the reveal, stop clipping so scattered letters aren't cut off
+          onComplete: () => gsap.set(".hero-clip", { overflow: "visible" }),
+        })
+        .fromTo(".hero-letter-in", { yPercent: 110 }, { yPercent: 0, stagger: 0.06, duration: 1.4, ease: "expo.out" })
+        .from(".hero-pill", { y: 20, opacity: 0, stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, 0.4);
+      const play = () => intro.play();
+      window.addEventListener("love:enter", play);
+      // Safety net: if the gate is already gone (e.g. hot reload), just show the name
+      if (!document.querySelector(".intro-content")) intro.progress(1);
+
+      // Scroll: letters scatter, heart spins & grows, then everything dissolves
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top top",
+          end: "+=160%",
+          scrub: 1,
+          pin: true, anticipatePin: 1,
+          onUpdate: (self) => (heartState.progress = self.progress),
+        },
+      });
+      tl.fromTo(
+        ".hero-letter",
+        { yPercent: 0, rotate: 0, opacity: 1 },
+        {
+          yPercent: (i) => (i % 2 ? -60 : 60),
+          rotate: (i) => (i - 3) * 6,
+          opacity: 0.15,
+          stagger: { each: 0.03, from: "center" },
+          ease: "none",
+        },
+      )
+        .to(".hero-pills, .hero-foot", { y: -40, opacity: 0, ease: "none" }, 0)
+        .fromTo(".hero-whisper", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, ease: "power2.out" }, 0.45)
+        .to(".hero-canvas", { opacity: 0, ease: "none", duration: 0.25 }, 0.8);
+
+      return () => window.removeEventListener("love:enter", play);
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} className="relative h-svh w-full overflow-hidden bg-[radial-gradient(120%_80%_at_50%_10%,#dbeaff_0%,#a9c8ff_45%,#3d6bff_100%)] text-ink">
+      {/* Pills (nicknames) */}
+      <div className="hero-pills absolute inset-x-0 top-[13vh] z-20 flex flex-wrap justify-center gap-2 px-[4vw]">
+        {her.nicknames.map((n) => (
+          <span key={n} className="hero-pill rounded-full border border-ink/40 bg-white/30 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
+            {n}
+          </span>
+        ))}
+      </div>
+
+      {/* Mega name */}
+      <h1 aria-label={her.name} className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden font-mega uppercase leading-[0.8]">
+        {her.name.split("").map((ch, i) => (
+          <span key={i} className="hero-clip inline-block overflow-hidden">
+            <span className="hero-letter inline-block">
+              <span className="hero-letter-in inline-block text-[min(30vw,62vh)] tracking-[-0.02em] text-ink">{ch}</span>
+            </span>
+          </span>
+        ))}
+      </h1>
+
+      {/* 3D heart */}
+      <div className="hero-canvas absolute inset-0 z-10">
+        <GlassHeart />
+      </div>
+
+      <p className="hero-whisper pointer-events-none absolute inset-x-0 top-[18vh] z-20 text-center font-funky text-[8vw] text-white opacity-0 drop-shadow-[0_6px_30px_#1f3cff] md:text-[4.5vw]">
+        hi, my love 💙
+      </p>
+
+      {/* Footer line */}
+      <div className="hero-foot absolute inset-x-0 bottom-[6vh] z-20 flex flex-col items-center gap-4 px-[4vw] text-center">
+        <p className="text-base font-medium md:text-xl">
+          My special way of saying <span className="underline decoration-royal decoration-2 underline-offset-4">I love you</span>, one scroll at a time
+        </p>
+        <span className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white">Scroll slowly, Chellakutty ↓</span>
+      </div>
+    </section>
+  );
+}

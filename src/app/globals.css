@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-urbanist);
+  --font-mega: var(--font-anton);
+  --font-funky: var(--font-shrikhand);
+
+  --color-ink: #040a2c;      /* midnight navy */
+  --color-navy: #0a1a5c;
+  --color-royal: #1f3cff;    /* electric blue */
+  --color-azure: #3d8bff;
+  --color-sky: #7cc4ff;
+  --color-ice: #dbeaff;
+  --color-powder: #eef4ff;
+  --color-peri: #a9b4ff;     /* periwinkle accent */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-powder);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-urbanist), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-royal);
+  color: white;
+}
+
+/* Film grain overlay for a tactile, poster-like finish */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  will-change: transform;
+  contain: strict;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Frosted "liquid glass" surface (clip 3 inspiration) */
+.glass {
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06));
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -10px 30px rgb(124 196 255 / 0.12),
+    0 20px 60px -20px rgb(4 10 44 / 0.7);
+}
+
+/* Outlined mega type */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+
+/* Hide scrollbar but keep scrolling */
+html::-webkit-scrollbar { width: 0; height: 0; }
+html { scrollbar-width: none; }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Phones: static grain + lighter glass blur (backdrop-filter is costly on mobile GPUs) */
+@media (max-width: 768px), (pointer: coarse) {
+  .grain::after { animation: none; }
+  .glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Elements that GSAP moves every frame get their own GPU layer */
+.will-move { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }
