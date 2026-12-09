@@ -40,6 +40,3 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Copyrighted song: kept local only (repo is public)
-/public/music/*.mp3
-/public/music/*.lrc
