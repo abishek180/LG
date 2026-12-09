@@ -45,7 +45,37 @@ export default function Intro() {
       .to(".intro-top", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, 0.7)
       .to(".intro-bottom", { yPercent: 100, duration: 0.9, ease: "expo.inOut" }, 0.7)
       .to(".intro-heart", { opacity: 0, duration: 0.35 }, 0.65)
-      .add(() => window.dispatchEvent(new Event("love:enter")), 0.75);
+      .add(() => window.dispatchEvent(new Event("love:enter")), 0.75)
+      .add(confetti, 0.8);
+  };
+
+  // Anniversary: gold & blue confetti as the doors open
+  const confetti = () => {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const n = W < 768 ? 45 : 90;
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("span");
+      const gold = i % 3 !== 0;
+      Object.assign(c.style, {
+        position: "fixed",
+        left: `${W / 2}px`,
+        top: `${H / 2}px`,
+        width: `${6 + Math.random() * 6}px`,
+        height: `${10 + Math.random() * 10}px`,
+        borderRadius: "2px",
+        background: gold ? ["#ffe6ad", "#f5c56b", "#fff6dc"][i % 3] : ["#7cc4ff", "#1f3cff"][i % 2],
+        zIndex: "85",
+        pointerEvents: "none",
+      });
+      document.body.appendChild(c);
+      const a = Math.random() * Math.PI * 2;
+      const d = 200 + Math.random() * Math.max(W, H) * 0.5;
+      gsap
+        .timeline({ onComplete: () => c.remove() })
+        .to(c, { x: Math.cos(a) * d, y: Math.sin(a) * d - 120, rotation: gsap.utils.random(-540, 540), duration: 1, ease: "power3.out" })
+        .to(c, { y: `+=${H * 0.6}`, opacity: 0, rotation: "+=180", duration: 1.8, ease: "power1.in" });
+    }
   };
 
   if (gone) return null;
@@ -62,12 +92,12 @@ export default function Intro() {
       </div>
 
       <div className="intro-content absolute inset-0 flex flex-col items-center justify-end gap-8 px-[6vw] pb-[12vh] text-center">
-        <p className="intro-line text-xs uppercase tracking-[0.4em] text-sky">Security check</p>
+        <p className="intro-line text-xs uppercase tracking-[0.4em] text-gold">💍 Anniversary edition · Security check</p>
         <h1 className="intro-line font-funky text-[11vw] leading-[0.95] text-powder md:text-[6vw]">
           Is this {her.name}?
         </h1>
         <p className="intro-line max-w-md text-base text-ice/70 md:text-lg">
-          This website is protected. Only one girl in the whole world is allowed in. 🔐
+          Today is a very special day. Only one girl in the whole world is allowed in. 🔐
         </p>
         <div className="intro-line flex flex-wrap justify-center gap-3">
           <button onClick={enter} className="glass rounded-full px-7 py-3.5 text-base font-semibold text-white transition hover:scale-105 md:text-lg">

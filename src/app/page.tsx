@@ -16,6 +16,13 @@ import HeartHUD from "@/components/ui/HeartHUD";
 import CursorHearts from "@/components/ui/CursorHearts";
 import RotateHint from "@/components/ui/RotateHint";
 import Preloader from "@/components/ui/Preloader";
+import WishCake from "@/components/sections/anniversary/WishCake";
+import TogetherSince from "@/components/sections/anniversary/TogetherSince";
+import Chapters from "@/components/sections/anniversary/Chapters";
+import LoveCoupons from "@/components/sections/anniversary/LoveCoupons";
+import Lanterns from "@/components/sections/anniversary/Lanterns";
+import FireworksFinale from "@/components/sections/anniversary/FireworksFinale";
+import SongDedication from "@/components/sections/anniversary/SongDedication";
 
 export default function Home() {
   return (
@@ -26,6 +33,16 @@ export default function Home() {
       <CursorHearts />
       <RotateHint />
 
+      {/* ── Anniversary edition ── */}
+      <WishCake />
+      <TogetherSince />
+      <Chapters />
+      <LoveCoupons />
+      <Lanterns />
+      <FireworksFinale />
+      <SongDedication />
+
+      {/* ── The love story ── */}
       <Hero />
       <Nicknames />
       <Reasons />

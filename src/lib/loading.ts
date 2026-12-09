@@ -5,7 +5,7 @@
  * Tasks are declared up-front so progress can't hit 100% before a lazily
  * loaded 3D scene has even had the chance to register itself.
  */
-export const LOAD_TASKS = ["fonts", "page", "heart3d", "console3d", "meet3d"] as const;
+export const LOAD_TASKS = ["fonts", "page", "cake3d", "heart3d", "console3d", "meet3d"] as const;
 export type LoadTask = (typeof LOAD_TASKS)[number];
 
 const done = new Set<LoadTask>();

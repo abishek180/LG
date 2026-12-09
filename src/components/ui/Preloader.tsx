@@ -6,10 +6,13 @@ import { LOADED_EVENT, loadProgress, markLoaded, onLoadProgress } from "@/lib/lo
 
 const HEART = "M50 85 C 20 65, 2 45, 8 25 C 13 8, 35 3, 50 20 C 65 3, 87 8, 92 25 C 98 45, 80 65, 50 85 Z";
 const PHRASES = [
+  "Lighting the anniversary candles 🕯️",
+  "Counting every day since 2018…",
   "Collecting butterflies…",
   "Polishing her eyes ✨",
   "Counting reasons (stopped at ∞)",
   "Charging the PS5 🎮",
+  "Wrapping your anniversary gift 🎁",
   "Hiding the second controller 😏",
   "Wrapping up all my love…",
   "Almost ready, Chellakutty 💙",
@@ -222,7 +225,7 @@ export default function Preloader() {
           </p>
 
           <p className="pl-in pl-status min-h-[1.5em] font-funky text-xl text-ice md:text-2xl">{PHRASES[0]}</p>
-          <p className="pl-in text-xs uppercase tracking-[0.4em] text-sky/70">Loading something made only for you</p>
+          <p className="pl-in text-xs uppercase tracking-[0.4em] text-sky/70">Happy anniversary · Loading something made only for you</p>
         </div>
       </div>
     </div>

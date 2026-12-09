@@ -122,6 +122,96 @@ export const gift = {
   outroJoke: "…at the store. Because you still have to buy it and gift it to me. Thank you in advance, darling. 😌",
 };
 
+/** ── ANNIVERSARY EDITION ─────────────────────────────────────── */
+export const anniversary = {
+  /** The day it all began (IST) */
+  since: "2018-12-09T00:00:00+05:30",
+  cake: {
+    kicker: "Today is special",
+    prompt: "Make a wish, Chellakutty… then blow out the candles 🕯️",
+    micHint: "Blow into your phone's mic (or tap the button)",
+    after: "8 years. Every single day with you is my favourite.",
+  },
+  stats: [
+    { label: "heartbeats thinking about you", perMinute: 72 },
+    { label: "good-night texts (at least)", perDay: 1 },
+    { label: "times I said \"I love you\"", perDay: 6 },
+  ],
+  // One card per year together. Edit these lines with your real memories 💙
+  chapters: [
+    { year: "2018", emoji: "✨", title: "The beginning", body: "December 9th. The day my life quietly changed forever. I didn't know it yet, but I'd just met my person." },
+    { year: "2019", emoji: "🌱", title: "Falling deeper", body: "Every call got longer. Every goodbye got harder. That's when I knew this was real." },
+    { year: "2020", emoji: "📱", title: "Love on a screen", body: "The world stopped, but we didn't. Video calls, late nights, and you, always you." },
+    { year: "2021", emoji: "🤞", title: "Promises", body: "We started planning a future together. And I've never been more sure of anything." },
+    { year: "2022", emoji: "🛣️", title: "Miles don't matter", body: "Chennai to Kanyakumari. 900 km. Still the closest person to my heart." },
+    { year: "2023", emoji: "🧸", title: "My safe place", body: "You took care of me like your baby. I stopped being scared of anything, because I had you." },
+    { year: "2024", emoji: "🌊", title: "Through every wave", body: "Fights, makeups, tears, laughter. We came out stronger every single time." },
+    { year: "2025", emoji: "🎮", title: "Dreams come true", body: "You gave me my childhood dream. But the real dream was always you." },
+  ],
+  coupons: [
+    { icon: "🍕", title: "Your Favourite Food, Delivered", body: "Any craving, any day. I'll order it to your door in Chennai. No questions asked." },
+    { icon: "🎬", title: "You Pick The Movie", body: "We watch it together on call. Any movie, zero complaints. Even the 3-hour ones." },
+    { icon: "😴", title: "Stay On Call Till You Sleep", body: "I won't hang up until you fall asleep. Snoring allowed. 🥱" },
+    { icon: "📞", title: "Good Morning Call", body: "I call you first, every morning, for a whole week." },
+  ],
+  wishes: [
+    "To finally live in the same city 🏡",
+    "To travel the world with you ✈️",
+    "To make you laugh every single day 😄",
+    "To grow old with you 👵👴",
+    "To meet soon… very soon 💙",
+  ],
+  fireworks: {
+    hint: "Tap anywhere to light up the sky 🎆",
+    words: ["HAPPY", "8TH", "ANNIVERSARY"],
+    final: "Here's to forever, my Chellakutty 💙",
+  },
+};
+
+/** 🎶 Song dedication
+ *  1. Put your own copy of the song at  public/music/flower-in-a-hurricane.mp3
+ *  2. Put synced lyrics (LRC format) at public/music/flower-in-a-hurricane.lrc
+ *     LRC lines look like:  [00:12.50] first line of the song
+ *     (Lyrics sites / apps like Musixmatch can export LRC.)
+ */
+export const song = {
+  dedication: "I'm dedicating this song to you, Chellakutty 🎶",
+  title: "Flower in a Hurricane",
+  artist: "Justice ft. Tame Impala, SZA & King Gizzard and the Lizard Wizard",
+  file: "/music/flower-in-a-hurricane.mp3",
+  lrc: "/music/flower-in-a-hurricane.lrc",
+  note: "Every word of this song reminds me of you.",
+};
+
+/** Shown (word by word, timed across the song) when no .lrc lyrics file exists.
+ *  "at" = position in the song from 0 (start) to 1 (end). */
+export const loveNotes = [
+  { at: 0.0, text: "Press play… and think of us 🎶" },
+  { at: 0.04, text: "This song is playing, and all I can think about is you." },
+  { at: 0.12, text: "8 years, Chellakutty. And you still give me butterflies." },
+  { at: 0.2, text: "You're my calm in every storm." },
+  { at: 0.28, text: "My flower in every hurricane. 🌸" },
+  { at: 0.36, text: "900 km can't turn this volume down." },
+  { at: 0.44, text: "Every call with you is my favourite song." },
+  { at: 0.52, text: "You take care of me like I'm your baby…" },
+  { at: 0.6, text: "…and I'll spend my whole life taking care of you." },
+  { at: 0.68, text: "Those eyes. That smile. That voice. Mine. 💙" },
+  { at: 0.76, text: "If I had to choose again, I'd choose you. Every time." },
+  { at: 0.84, text: "Here's to 8 years… and forever more." },
+  { at: 0.92, text: "Happy anniversary, my Chellakutty. I love you. 💍" },
+];
+
+/** Original meme cards shown beside the lyrics while the song plays */
+export const memes = [
+  { top: "Me waiting for your \"good morning\" text", art: "📱🥺⏳", bottom: "refreshing every 4 seconds" },
+  { top: "Her: \"I'm not angry\"", art: "🙂➡️😤", bottom: "Also her, 3 seconds later" },
+  { top: "900 km away and still asking", art: "🍛❓", bottom: "\"Did you eat?\"" },
+  { top: "When she replies \"hmm\"", art: "😰📉", bottom: "my whole life flashing before my eyes" },
+  { top: "Me after hearing her voice for 2 minutes", art: "🫠💙", bottom: "fully recharged, 100%" },
+  { top: "Her taking care of me like a baby", art: "👩‍🍼🧔", bottom: "and I'm not complaining" },
+  { top: "Us after 8 years", art: "👴💙👵", bottom: "still the cutest couple, sorry everyone" },
+];
+
 /** Two characters run toward each other: Chennai ↔ Kanyakumari */
 export const meet = {
   her: { name: "Chellakutty", city: "Chennai" },

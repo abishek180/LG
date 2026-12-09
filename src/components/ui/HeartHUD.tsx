@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useLoveProgress } from "@/context/LoveProgress";
+import { ordinal, useYearsTogether } from "@/lib/anniversary";
 
 export function HeartIcon({ filled, className = "" }: { filled: boolean; className?: string }) {
   return (
@@ -26,6 +27,7 @@ export function HeartIcon({ filled, className = "" }: { filled: boolean; classNa
 /** Fixed top bar: monogram + collected heart pieces */
 export default function HeartHUD() {
   const { pieces } = useLoveProgress();
+  const years = useYearsTogether();
   const ref = useRef<HTMLDivElement>(null);
   const count = pieces.filter(Boolean).length;
 
@@ -36,7 +38,15 @@ export default function HeartHUD() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[4vw] py-4">
-      <span className="grid h-10 w-10 place-items-center rounded-full bg-ink/60 font-funky text-base text-white backdrop-blur-md md:h-11 md:w-11">A♥</span>
+      <div className="flex items-center gap-2">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-ink/60 font-funky text-base text-white backdrop-blur-md md:h-11 md:w-11">A♥</span>
+        <button
+          onClick={() => window.__lenis?.scrollTo("#anniversary", { duration: 1.6 })}
+          className="pointer-events-auto rounded-full border border-gold/40 bg-ink/60 px-3 py-2 text-[11px] font-semibold text-champagne backdrop-blur-md md:text-xs"
+        >
+          💍 <span className="gold-shine">{ordinal(years)} Anniversary</span>
+        </button>
+      </div>
       <div ref={ref} className="pointer-events-auto flex items-center gap-3 rounded-full bg-ink/60 px-4 py-2 text-white backdrop-blur-md">
         <span className="hidden text-xs uppercase tracking-[0.25em] md:inline">Heart pieces</span>
         <div className="flex gap-1.5">
