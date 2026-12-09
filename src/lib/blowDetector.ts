@@ -33,7 +33,7 @@ type Opts = {
 };
 
 const CALIBRATE_MS = 700;
-const FLAT_MIN = 0.25;
+const FLAT_MIN = 0.15;
 
 export class BlowDetector {
   private ctx: AudioContext;
@@ -136,12 +136,12 @@ export class BlowDetector {
       }
 
       // threshold sits clearly above the room's own noise
-      const threshold = Math.min(0.85, Math.max(floor + 0.16, floor + spread * 6, 0.24));
+      const threshold = Math.min(0.7, Math.max(floor + 0.08, floor + spread * 3.5, 0.13));
       const above = level - threshold;
       // must be loud in the lows AND noise-like (voice/music are tonal)
       // decide on the INSTANT level (the smoothed one lags after loud sounds stop)
       const blowing = above > 0 && low > threshold && flatness > FLAT_MIN;
-      const strength = Math.max(0, Math.min(1, above / 0.3));
+      const strength = Math.max(0, Math.min(1, above / 0.2));
 
       if (blowing) {
         blowMs += dt;
@@ -151,14 +151,14 @@ export class BlowDetector {
         streak = 0;
       }
 
-      // sustained (>=100ms and >=3 frames) so clicks/taps never count
-      const active = blowMs >= 100 && streak >= 3;
+      // sustained (>=70ms and >=3 frames) so clicks/taps never count
+      const active = blowMs >= 70 && streak >= 3;
       if (active) {
         // harder blow → candles go out faster; catch up if frames are slow
-        const interval = 280 - strength * 210;
+        const interval = 220 - strength * 170;
         if (now - lastPuff > interval * 3) lastPuff = now - interval;
         let n = 0;
-        while (now - lastPuff >= interval && n < 3) {
+        while (now - lastPuff >= interval && n < 2) {
           lastPuff += interval;
           n++;
           this.opts.onPuff(strength);
