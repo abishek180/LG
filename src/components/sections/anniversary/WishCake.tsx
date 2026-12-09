@@ -125,8 +125,9 @@ export default function WishCake() {
         cakeState.wind = f.blowing ? 0.4 + f.strength * 0.6 : cakeState.wind * 0.9;
       },
       onPuff: (strength) => {
+        // easy mode: every puff blows out two candles
         blowOne();
-        if (strength > 0.75) setTimeout(blowOne, 60); // big blow: two at once
+        setTimeout(blowOne, strength > 0.6 ? 50 : 110);
       },
     });
     mic.current = det;

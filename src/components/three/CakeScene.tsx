@@ -135,7 +135,7 @@ function Cake({ candles }: { candles: number }) {
       const target = state.clock.elapsedTime * 0.18 + cakeState.pointerX * 0.4;
       g.rotation.y = THREE.MathUtils.damp(g.rotation.y, target, 3, dt);
       // fit narrow (portrait phone) screens
-      g.scale.setScalar(Math.min(1, state.viewport.width / 4.8));
+      g.scale.setScalar(Math.min(1, state.viewport.width / 5.4));
     }
     if (light.current) {
       const litCount = cakeState.lit.filter(Boolean).length;
@@ -145,7 +145,7 @@ function Cake({ candles }: { candles: number }) {
   });
 
   return (
-    <group ref={group} position={[0, -1.1, 0]}>
+    <group ref={group} position={[0, -0.95, 0]}>
       {/* plate */}
       <mesh position={[0, 0.02, 0]}>
         <cylinderGeometry args={[2.05, 2.1, 0.07, 64]} />
@@ -225,8 +225,8 @@ export default function CakeScene({ candles }: { candles: number }) {
       <Canvas
         dpr={dpr}
         frameloop={warm || visible ? "always" : "never"}
-        camera={{ position: [0, 2.2, 6.4], fov: 38 }}
-        onCreated={({ camera }) => camera.lookAt(0, 0.35, 0)}
+        camera={{ position: [0, 2.4, 7.6], fov: 38 }}
+        onCreated={({ camera }) => camera.lookAt(0, 0.15, 0)}
         gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
         style={{ pointerEvents: "none" }}
       >
