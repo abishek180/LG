@@ -8,19 +8,15 @@ import { cakeState } from "@/components/three/CakeScene";
 import { Fireworks, GOLD, MIX } from "@/lib/fireworks";
 import { ordinal, useYearsTogether } from "@/lib/anniversary";
 import { anniversary } from "@/content/love";
+import { BlowDetector } from "@/lib/blowDetector";
 
 const CakeScene = dynamic(() => import("@/components/three/CakeScene"), { ssr: false });
 
 type Phase = "idle" | "listening" | "done";
-type Mic = { stream: MediaStream; ctx: AudioContext; raf: number } | null;
 
 /** Stop listening and free the microphone. */
-function releaseMic(ref: React.RefObject<Mic>) {
-  const m = ref.current;
-  if (!m) return;
-  cancelAnimationFrame(m.raf);
-  m.stream.getTracks().forEach((t) => t.stop());
-  m.ctx.close();
+function releaseMic(ref: React.RefObject<BlowDetector | null>) {
+  ref.current?.stop();
   ref.current = null;
 }
 
@@ -33,7 +29,9 @@ export default function WishCake() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [left, setLeft] = useState(years);
   const [note, setNote] = useState(anniversary.cake.micHint);
-  const mic = useRef<Mic>(null);
+  const mic = useRef<BlowDetector | null>(null);
+  const meterFill = useRef<HTMLDivElement>(null);
+  const meterMark = useRef<HTMLDivElement>(null);
 
   // reset candles whenever the count changes (e.g. next anniversary)
   useEffect(() => {
@@ -113,51 +111,39 @@ export default function WishCake() {
 
   const startMic = async () => {
     if (mic.current || phase === "done") return;
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setNote("Mic needs a secure (https) link. Tap the button to blow 💨");
+      return;
+    }
+    // created synchronously in the tap handler (iOS Safari requirement)
+    const det = new BlowDetector({
+      onFrame: (f) => {
+        if (meterFill.current) meterFill.current.style.transform = `scaleX(${Math.min(1, f.level)})`;
+        if (meterFill.current) meterFill.current.style.background = f.blowing ? "linear-gradient(90deg,#f5c56b,#ffe6ad)" : "linear-gradient(90deg,#3d8bff,#7cc4ff)";
+        if (meterMark.current) meterMark.current.style.left = `${Math.min(100, f.threshold * 100)}%`;
+        if (meterMark.current) meterMark.current.style.opacity = f.calibrating ? "0" : "1";
+        cakeState.wind = f.blowing ? 0.4 + f.strength * 0.6 : cakeState.wind * 0.9;
+      },
+      onPuff: (strength) => {
+        blowOne();
+        if (strength > 0.75) setTimeout(blowOne, 60); // big blow: two at once
+      },
+    });
+    mic.current = det;
+    setPhase("listening");
+    setNote("Shh… learning the room for a second 🤫");
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-      });
-      const ctx = new AudioContext();
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 1024;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const buf = new Uint8Array(analyser.fftSize);
-      let blowMs = 0;
-      let lastBlow = 0;
-      let prev = performance.now();
-      const loop = (now: number) => {
-        const dt = now - prev;
-        prev = now;
-        analyser.getByteTimeDomainData(buf);
-        let sum = 0;
-        for (let i = 0; i < buf.length; i++) {
-          const v = (buf[i] - 128) / 128;
-          sum += v * v;
-        }
-        const rms = Math.sqrt(sum / buf.length);
-        // A blow is loud, broadband and sustained (~150ms)
-        if (rms > 0.12) {
-          blowMs += dt;
-          cakeState.wind = Math.min(1, rms * 3);
-          if (blowMs > 150 && now - lastBlow > 130) {
-            lastBlow = now;
-            blowOne();
-          }
-        } else {
-          blowMs = Math.max(0, blowMs - dt * 2);
-          cakeState.wind *= 0.9;
-        }
-        if (mic.current) mic.current.raf = requestAnimationFrame(loop);
-      };
-      mic.current = { stream, ctx, raf: requestAnimationFrame(loop) };
-      setPhase("listening");
-      setNote("I'm listening… blow! 💨");
+      await det.start();
+      setTimeout(() => mic.current && setNote("Now make a wish… and BLOW! 💨"), 750);
     } catch {
-      setNote("No mic? No problem. Tap the button to blow 💨");
+      releaseMic(mic);
+      setPhase("idle");
+      setNote("Mic not allowed? No problem. Tap the button to blow 💨");
     }
   };
 
   const relight = () => {
+    releaseMic(mic);
     cakeState.lit = Array.from({ length: years }, () => true);
     cakeState.outAt = [];
     setLeft(years);
@@ -201,7 +187,7 @@ export default function WishCake() {
       </div>
 
       {/* cake */}
-      <div className="absolute inset-x-0 bottom-[25vh] top-[22vh] z-10 md:bottom-[14vh] md:top-[22vh]">
+      <div className="absolute inset-x-0 bottom-[27vh] top-[22vh] z-10 md:bottom-[21vh] md:top-[21vh]">
         <CakeScene candles={years} />
       </div>
 
@@ -219,6 +205,18 @@ export default function WishCake() {
             💨 Tap to blow
           </button>
         </div>
+        {phase === "listening" && (
+          <div className="w-full max-w-xs" aria-hidden>
+            <div className="relative h-3 overflow-hidden rounded-full bg-white/15">
+              <div ref={meterFill} className="absolute inset-y-0 left-0 w-full origin-left rounded-full" style={{ transform: "scaleX(0)" }} />
+              <div ref={meterMark} className="absolute inset-y-0 w-0.5 bg-white opacity-0" />
+            </div>
+            <p className="mt-1 flex justify-between text-[10px] uppercase tracking-widest text-ice/50">
+              <span>blow meter</span>
+              <span>blow past the line ↑</span>
+            </p>
+          </div>
+        )}
         <p className="text-sm text-ice/70">
           {note} · <span className="font-semibold text-gold">{left}</span> candle{left === 1 ? "" : "s"} left
         </p>
