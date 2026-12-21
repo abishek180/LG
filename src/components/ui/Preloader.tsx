@@ -2,29 +2,37 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { LOADED_EVENT, loadProgress, markLoaded, onLoadProgress } from "@/lib/loading";
+import { loaderPhrases } from "@/content/home";
+import { LOADED_EVENT, beginLoading, loadProgress, onLoadProgress, quietReady, setPageRevealed, type LoadTask } from "@/lib/loading";
 
 const HEART = "M50 85 C 20 65, 2 45, 8 25 C 13 8, 35 3, 50 20 C 65 3, 87 8, 92 25 C 98 45, 80 65, 50 85 Z";
-const PHRASES = [
-  "Lighting the anniversary candles 🕯️",
-  "Counting every day since 2018…",
-  "Collecting butterflies…",
-  "Polishing her eyes ✨",
-  "Counting reasons (stopped at ∞)",
-  "Charging the PS5 🎮",
-  "Wrapping your anniversary gift 🎁",
-  "Hiding the second controller 😏",
-  "Wrapping up all my love…",
-  "Almost ready, Chellakutty 💙",
-];
+const PHRASES = loaderPhrases;
 const MIN_SHOW = 2600; // ms: let the animation breathe even on fast connections
 const MAX_WAIT = 15000; // ms: never trap her if a device can't run WebGL
+const QUIET_MAX_WAIT = 4500; // ms: after a page transition, the overlay is already showing
 
-export default function Preloader() {
+type Props = {
+  /** what this page must finish before it's revealed */
+  tasks: LoadTask[];
+  phrases?: string[];
+  caption?: string;
+};
+
+/**
+ * First page of a visit: the full liquid-heart loader.
+ * Every page after that (client navigation): renders nothing, just waits for
+ * this page's 3D and tells the page-transition overlay it can reveal.
+ */
+export default function Preloader({ tasks, phrases = PHRASES, caption = "Loading something made only for you" }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const [gone, setGone] = useState(false);
+  // window.__loveLoaded is never set during hydration, so this matches the server
+  const [gone, setGone] = useState(() => typeof window !== "undefined" && !!window.__loveLoaded);
+  const [all] = useState<LoadTask[]>(() => ["fonts", "page", ...tasks]);
 
   useEffect(() => {
+    beginLoading(all);
+    if (window.__loveLoaded) return quietReady(all, QUIET_MAX_WAIT);
+
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const start = performance.now();
@@ -32,10 +40,6 @@ export default function Preloader() {
     let finished = false;
     let exiting = false;
 
-    // ── Tasks owned by the page itself ────────────────────────────
-    document.fonts?.ready.then(() => markLoaded("fonts"));
-    if (document.readyState === "complete") markLoaded("page");
-    else window.addEventListener("load", () => markLoaded("page"), { once: true });
 
     // ── Rendering progress (DOM writes only, no React re-renders) ─
     const counter = q(".pl-count")[0] as HTMLElement;
@@ -64,13 +68,13 @@ export default function Preloader() {
     const status = q(".pl-status")[0] as HTMLElement;
     let phrase = 0;
     const phraseTimer = window.setInterval(() => {
-      phrase = (phrase + 1) % PHRASES.length;
+      phrase = (phrase + 1) % phrases.length;
       gsap.to(status, {
         opacity: 0,
         y: -8,
         duration: 0.2,
         onComplete: () => {
-          status.textContent = PHRASES[phrase];
+          status.textContent = phrases[phrase];
           gsap.fromTo(status, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25 });
         },
       });
@@ -90,6 +94,7 @@ export default function Preloader() {
             floaters.forEach((f) => f.kill());
             window.__loveLoaded = true;
             window.dispatchEvent(new Event(LOADED_EVENT));
+            setPageRevealed(true);
             setGone(true);
           },
         })
@@ -103,7 +108,7 @@ export default function Preloader() {
 
     // Ease displayed progress toward the real progress; finish at 100% + min time
     const update = () => {
-      const target = loadProgress();
+      const target = loadProgress(all);
       gsap.to(shown, {
         p: target,
         duration: 0.9,
@@ -134,6 +139,7 @@ export default function Preloader() {
       wave.kill();
       floaters.forEach((f) => f.kill());
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (gone) return null;
@@ -224,8 +230,8 @@ export default function Preloader() {
             <span className="text-[8vw] text-sky md:text-[3vw]">%</span>
           </p>
 
-          <p className="pl-in pl-status min-h-[1.5em] font-funky text-xl text-ice md:text-2xl">{PHRASES[0]}</p>
-          <p className="pl-in text-xs uppercase tracking-[0.4em] text-sky/70">Happy anniversary · Loading something made only for you</p>
+          <p className="pl-in pl-status min-h-[1.5em] font-funky text-xl text-ice md:text-2xl">{phrases[0]}</p>
+          <p className="pl-in text-xs uppercase tracking-[0.4em] text-sky/70">{caption}</p>
         </div>
       </div>
     </div>

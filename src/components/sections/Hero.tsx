@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heartState } from "@/components/three/GlassHeart";
+import { whenRevealed } from "@/lib/loading";
 import { her } from "@/content/love";
 
 const GlassHeart = dynamic(() => import("@/components/three/GlassHeart"), { ssr: false });
@@ -37,8 +38,8 @@ export default function Hero() {
         .from(".hero-pill", { y: 20, opacity: 0, stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, 0.4);
       const play = () => intro.play();
       window.addEventListener("love:enter", play);
-      // Safety net: if the gate is already gone (e.g. hot reload), just show the name
-      if (!document.querySelector(".intro-content")) intro.progress(1);
+      // Gate skipped (coming back to Home this visit): play as soon as the page is on screen
+      const offReveal = document.querySelector(".intro-content") ? () => {} : whenRevealed(play);
 
       // Scroll: letters scatter, heart spins & grows, then everything dissolves
       const tl = gsap.timeline({
@@ -66,17 +67,20 @@ export default function Hero() {
         .fromTo(".hero-whisper", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, ease: "power2.out" }, 0.45)
         .to(".hero-canvas", { opacity: 0, ease: "none", duration: 0.25 }, 0.8);
 
-      return () => window.removeEventListener("love:enter", play);
+      return () => {
+        window.removeEventListener("love:enter", play);
+        offReveal();
+      };
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} className="relative h-svh w-full overflow-hidden bg-[radial-gradient(120%_80%_at_50%_10%,#dbeaff_0%,#a9c8ff_45%,#3d6bff_100%)] text-ink">
+    <section ref={root} className="relative h-svh w-full overflow-hidden bg-powder text-ink">
       {/* Pills (nicknames) */}
       <div className="hero-pills absolute inset-x-0 top-[13vh] z-20 flex flex-wrap justify-center gap-2 px-[4vw]">
         {her.nicknames.map((n) => (
-          <span key={n} className="hero-pill rounded-full border border-ink/40 bg-white/30 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
+          <span key={n} className="hero-pill rounded-full border-2 border-ink bg-white px-4 py-1.5 font-judge text-[11px] shadow-[0_3px_0_#040a2c] odd:-rotate-3 even:rotate-2 md:text-sm">
             {n}
           </span>
         ))}
@@ -98,7 +102,7 @@ export default function Hero() {
         <GlassHeart />
       </div>
 
-      <p className="hero-whisper pointer-events-none absolute inset-x-0 top-[18vh] z-20 text-center font-funky text-[8vw] text-white opacity-0 drop-shadow-[0_6px_30px_#1f3cff] md:text-[4.5vw]">
+      <p className="hero-whisper pointer-events-none absolute inset-x-0 top-[18vh] z-20 text-center font-funky text-[8vw] text-royal opacity-0 md:text-[4.5vw]">
         hi, my love 💙
       </p>
 
@@ -107,7 +111,7 @@ export default function Hero() {
         <p className="text-base font-medium md:text-xl">
           My special way of saying <span className="underline decoration-royal decoration-2 underline-offset-4">I love you</span>, one scroll at a time
         </p>
-        <span className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white">Scroll slowly, Chellakutty ↓</span>
+        <span className="-rotate-2 rounded-full border-[3px] border-ink bg-gold px-6 py-3 font-judge text-sm text-ink shadow-[0_5px_0_#040a2c]">Scroll slowly, Chellakutty ↓</span>
       </div>
     </section>
   );

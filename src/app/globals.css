@@ -4,6 +4,7 @@
   --font-sans: var(--font-urbanist);
   --font-mega: var(--font-anton);
   --font-funky: var(--font-shrikhand);
+  --font-judge: var(--font-archivo);
 
   --color-ink: #040a2c;      /* midnight navy */
   --color-navy: #0a1a5c;
@@ -87,6 +88,80 @@ body {
   -webkit-text-stroke: 2px currentColor;
 }
 
+/* ── matvoyce-style type system (occasion pages, menu, transitions) ── */
+/* Expanded, italic, black: the giant "poster" voice */
+.font-judge {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+/* Condensed sibling for long words */
+.font-judge-c {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+/* Rolling letters: each letter stacked twice, rolls up on hover */
+.roll { display: inline-flex; white-space: nowrap; }
+.roll-ch { display: inline-block; overflow: hidden; height: 1.1em; padding: 0 0.08em; margin: 0 -0.08em; line-height: 1.1em; vertical-align: top; }
+.roll-in {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 22ms);
+}
+.roll-in > span { display: block; height: 1.1em; line-height: 1.1em; }
+.roll-host:hover .roll-in,
+.roll-host:focus-visible .roll-in { transform: translateY(-50%); }
+
+/* Menu hover: chromatic echo trail behind the giant link */
+.mn-link:hover .roll,
+.mn-link:focus-visible .roll { text-shadow: 0.035em 0.035em 0 #7cc4ff, 0.07em 0.07em 0 #f5c56b; }
+
+/* Thick-bordered sticker */
+.sticker {
+  display: inline-grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  line-height: 1;
+  box-shadow: 0 6px 0 rgb(4 10 44 / 0.35), 0 18px 30px -12px rgb(4 10 44 / 0.6);
+  user-select: none;
+}
+
+/* Echo / chromatic type: offset copies trail behind the text, pushed further by scroll speed */
+.echo { position: relative; display: inline-block; --v: 0; }
+.echo-l {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(calc(var(--ox) * var(--k) + var(--v) * var(--k) * -0.9px), calc(var(--oy) * var(--k) + var(--v) * var(--k) * 0.5px));
+}
+.echo-main { position: relative; }
+
+/* "LOADING..." dots */
+.pt-dots::after { content: ""; animation: ptdots 1s steps(4) infinite; }
+@keyframes ptdots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+/* Endless marquee (scroll pill) */
+.marquee-track { display: flex; width: max-content; animation: marquee 6s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 /* Hide scrollbar but keep scrolling */
 html::-webkit-scrollbar { width: 0; height: 0; }
 html { scrollbar-width: none; }
@@ -111,5 +186,27 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .grain::after { animation: none; }
+  .marquee-track { animation: none; }
+  .roll-in { transition: none; }
   *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* matvoyce zigzag (page transition): marching chevrons in two blues */
+.pt-zig {
+  background-color: #a9d2ff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><polygon points='0,0 50,0 110,60 50,120 0,120 60,60' fill='%233d8bff'/></svg>");
+  background-size: 120px 120px;
+}
+
+/* ── Home in the matvoyce theme: the existing headline font (Anton) becomes the
+   condensed black italic, with a sky + gold echo. Same widths, so layouts hold. */
+.mv-home .font-mega {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+}
+.mv-home .font-mega:not(.text-outline):not(.no-echo) {
+  text-shadow: 0.035em 0.035em 0 #7cc4ff, 0.07em 0.07em 0 #f5c56b;
 }

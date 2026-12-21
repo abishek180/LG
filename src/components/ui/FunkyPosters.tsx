@@ -84,7 +84,7 @@ function InfinityBadge() {
   const zig = Array.from({ length: 36 }, (_, i) => {
     const a = (i / 36) * Math.PI * 2;
     const r = i % 2 ? 150 : 168;
-    return `${200 + Math.cos(a) * r},${250 + Math.sin(a) * r}`;
+    return `${(200 + Math.cos(a) * r).toFixed(2)},${(250 + Math.sin(a) * r).toFixed(2)}`;
   }).join(" ");
   return (
     <svg viewBox="0 0 400 500" className="h-full w-full">

@@ -57,19 +57,19 @@ export default function GameShell({ id, piece, chapter, title, subtitle, theme =
     <section
       id={id}
       ref={root}
-      className={`relative w-full overflow-hidden px-[4vw] py-[14vh] ${dark ? "bg-ink text-powder" : "bg-powder text-ink"}`}
+      className="relative w-full overflow-hidden bg-powder px-[4vw] py-[12vh] text-ink"
     >
       <div className="mb-[6vh] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className={`gs-reveal mb-3 text-xs font-semibold uppercase tracking-[0.4em] md:text-sm ${dark ? "text-sky" : "text-royal"}`}>
+          <p className="gs-reveal mb-4 inline-block -rotate-2 rounded-full border-2 border-ink bg-gold px-4 py-1.5 font-judge text-[11px] text-ink shadow-[0_3px_0_#040a2c] md:text-sm">
             {chapter} · Mini game · Heart piece {piece + 1}/3
           </p>
           <h2 className="gs-reveal font-mega text-[15vw] uppercase leading-[0.85] md:text-[8vw]">{title}</h2>
         </div>
-        <p className={`gs-reveal max-w-md text-lg md:text-xl ${dark ? "text-ice/75" : "text-ink/70"}`}>{subtitle}</p>
+        <p className="gs-reveal max-w-md text-lg font-medium text-ink/75 md:text-xl">{subtitle}</p>
       </div>
 
-      <div className="gs-reveal relative">
+      <div className={`gs-reveal relative rounded-[1.6rem] border-[5px] border-ink p-[3vw] shadow-[12px_14px_0_rgba(4,10,44,0.18)] md:rounded-[2.4rem] md:p-[2vw] ${dark ? "bg-ink text-powder" : "bg-white text-ink"}`}>
         {children}
 
         {won && (

@@ -69,7 +69,7 @@ export default function Nicknames() {
       {/* Mega outline marquee */}
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-[2vh] font-mega uppercase leading-none">
         <div className="marq-a will-move whitespace-nowrap text-[18vw] text-outline text-royal/60">{marquee}</div>
-        <div className="marq-b will-move whitespace-nowrap text-[18vw] text-navy">{marquee}</div>
+        <div className="marq-b no-echo will-move whitespace-nowrap text-[18vw] text-navy">{marquee}</div>
       </div>
 
       {/* Heading */}

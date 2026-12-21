@@ -201,7 +201,7 @@ export default function XboxWish() {
       style={{ background: "radial-gradient(60% 50% at 70% 45%, rgba(155,240,11,0.14), transparent 70%), linear-gradient(180deg,#040a2c 0%,#071233 55%,#040a2c 100%)" }}
     >
       {/* mega background year */}
-      <div className="pointer-events-none absolute inset-x-0 top-[6vh] select-none text-center font-mega text-[42vw] leading-none text-white/[0.04] md:text-[34vw]">
+      <div className="pointer-events-none absolute inset-x-0 top-[6vh] no-echo select-none text-center font-mega text-[42vw] leading-none text-white/[0.04] md:text-[34vw]">
         2027
       </div>
 

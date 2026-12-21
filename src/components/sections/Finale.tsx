@@ -64,7 +64,7 @@ export default function Finale() {
   return (
     <section ref={root} className="relative flex min-h-svh w-full flex-col items-center justify-center overflow-hidden bg-ink px-[4vw] py-[14vh] text-center">
       <div className="pointer-events-none absolute inset-0 flex items-center">
-        <div className="fin-bg will-move whitespace-nowrap font-mega text-[30vw] uppercase leading-none text-navy">
+        <div className="fin-bg no-echo will-move whitespace-nowrap font-mega text-[30vw] uppercase leading-none text-navy">
           Forever ✦ Forever ✦ Forever ✦ Forever ✦
         </div>
       </div>

@@ -222,8 +222,56 @@ export const meet = {
     "Too far to hug. Never too far to love.",
     "Every call, every text, every \"good night\"… brings us a little closer.",
   ],
-  final: "We will meet soon, my Chellakutty 💙",
-  sub: "And when we do, I'm never letting go.",
+  final: "12 December 2026. 0 km. We finally met 💙",
+  sub: "And I already can't wait for the next time, my Chellakutty.",
+};
+
+/** ── MADE ONLY FOR US ───────────────────────────────────────── */
+export const madeForUs = {
+  sky: {
+    // Where & when you met (real star positions are computed for this)
+    place: { name: "Chennai", lat: 13.0827, lon: 80.2707 },
+    nights: [
+      { label: "12 Dec 2026", iso: "2026-12-12T20:00:00+05:30" },
+      { label: "13 Dec 2026", iso: "2026-12-13T20:00:00+05:30" },
+    ],
+    title: "Our sky",
+    intro: "This is the real sky above Chennai on the nights we were finally together. Every star exactly where it was.",
+    // Memories pinned to real stars (only shown if that star was above the horizon)
+    memories: [
+      { star: "Moon", text: "Even the moon came out to see us together." },
+      { star: "Sirius", text: "The brightest star that night… still not as bright as your smile when you saw me." },
+      { star: "Betelgeuse", text: "The first hug. 8 years of calls, and it was worth every single one." },
+      { star: "Aldebaran", text: "Holding your hand and pretending it was normal. It wasn't. I was shaking." },
+      { star: "Capella", text: "The way you looked at me. I'll never forget it." },
+      { star: "Canopus", text: "The goodbye I didn't want to say. See you soon, not goodbye." },
+      { star: "Rigel", text: "Every second with you felt like a whole year of missing you, paid back." },
+    ],
+    constellation: "Our constellation. Not in any book. Only in ours.",
+  },
+  smile: {
+    title: "Smile for me",
+    intro: "Your camera stays on your phone. Nothing is recorded or sent anywhere. I just want to see you smile.",
+    unlocked: "That smile. That's my favourite thing in the whole world.",
+    sub: "Keep smiling, Chellakutty. It looks perfect on you.",
+  },
+  heartbeat: {
+    title: "Hold to feel my heartbeat",
+    intro: "Press and hold the heart. Put your phone close.",
+    during: ["Feel that?", "That's my heart…", "…and it beats faster every time I think of you.", "It's yours. It always was."],
+  },
+  globe: {
+    title: "Us, in a snow globe",
+    intro: "Tilt your phone. Shake it. Watch our little world sparkle.",
+    secret: "Shake it all you want. My love for you never settles. 💙",
+  },
+  touch: {
+    title: "Touch across 900 km",
+    intro: "We're apart again. But hold your heart… and I'll hold mine.",
+    waiting: "Waiting for my touch…",
+    connected: "I'm holding too. Can you feel it?",
+    done: "Even from 900 km away, I felt that. 💙",
+  },
 };
 
 /** Xbox Series X 2027 "wishlist" section */
