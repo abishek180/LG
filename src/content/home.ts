@@ -59,3 +59,22 @@ export const talents = {
     medal: ["World's", "best", "girl"],
   },
 };
+
+/** Last section on Home: a "thank you" receipt that prints as she scrolls */
+export const thankYou = {
+  kicker: "Last but not least",
+  store: "Chellakutty's Love Store",
+  receiptNo: "Receipt #0912 · since 9.12.2018",
+  items: [
+    { icon: "🤗", label: "Taking care of me", value: "always" },
+    { icon: "🫂", label: "Being there at my lowest", value: "priceless" },
+    { icon: "🧒", label: "Fulfilling my childhood dreams", value: "✓ done" },
+    { icon: "🏎️", label: "Helping me collect Hot Wheels", value: "5 & counting" },
+    { icon: "🎮", label: "The PlayStation", value: "✓ + GTA 6" },
+    { icon: "😊", label: "Making me this happy", value: "every day" },
+  ],
+  total: ["Total", "Everything"],
+  due: "Balance due: a lifetime of hugs. I'll keep paying forever.",
+  stamp: "Thank you",
+  outro: "For everything, Chellakutty. Always. 💙",
+};

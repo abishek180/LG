@@ -24,6 +24,7 @@ import CurtainFooter from "@/components/mv/CurtainFooter";
 import LittleThings from "@/components/sections/us/LittleThings";
 import DaysCounter from "@/components/sections/home/DaysCounter";
 import Talents from "@/components/sections/home/Talents";
+import ThankYou from "@/components/sections/home/ThankYou";
 import PhotoStack from "@/components/sections/us/PhotoStack";
 import { her } from "@/content/love";
 import { homeDividers as d, homeIndex, loaderPhrases, talents } from "@/content/home";
@@ -94,6 +95,7 @@ export default function Home() {
           <MeetSoon />
         </HomeFrame>
         <PhotoStack />
+        <ThankYou />
       </div>
 
       <CurtainFooter />
