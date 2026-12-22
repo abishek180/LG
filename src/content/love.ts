@@ -289,7 +289,7 @@ export const madeForUs = {
     memories: [
       { star: "Moon", text: "Even the moon came out to see us together." },
       { star: "Sirius", text: "The brightest star that night… still not as bright as your smile when you saw me." },
-      { star: "Betelgeuse", text: "The first hug. 8 years of calls, and it was worth every single one." },
+      { star: "Betelgeuse", text: "8 years of calls, and it was worth every single one." },
       { star: "Aldebaran", text: "Holding your hand and pretending it was normal. It wasn't. I was shaking." },
       { star: "Capella", text: "The way you looked at me. I'll never forget it." },
       { star: "Canopus", text: "The goodbye I didn't want to say. See you soon, not goodbye." },
