@@ -6,8 +6,8 @@
 /** Horizontal strip on Just us: moments from 12 December I keep replaying */
 export const littleThings = [
   { id: "m1", name: "Moment 01", photo: "/photos/selfie-mall.jpg", stat: "0 km", teaser: "The first second I saw you, eight years of 900 km just… disappeared.", cards: ["🚆", "📍", "😳", "💙"], bg: "#1f3cff", ink: "#eef4ff" },
-  { id: "m2", name: "Moment 02", photo: "/photos/mirror.jpg", stat: "Shy", teaser: "You smiled at the ground. I smiled at you. Neither of us knew what to say.", cards: ["🙈", "😊", "☺️", "💛"], bg: "#f5c56b", ink: "#040a2c" },
-  { id: "m3", name: "Moment 03", photo: "/photos/selfie-store.jpg", stat: "Hug", teaser: "Our first hug. I didn’t want to let go. Honestly, I still haven’t.", cards: ["🫂", "🤍", "🥹", "💙"], bg: "#ff8fb8", ink: "#040a2c" },
+  { id: "m2", name: "Moment 02", photo: "/photos/mirror.jpg", stat: "Wow", teaser: "Seeing you in real life, I just kept looking at you, admiring how beautiful you are.", cards: ["😍", "✨", "👀", "💛"], bg: "#f5c56b", ink: "#040a2c" },
+  { id: "m3", name: "Moment 03", photo: "/photos/selfie-store.jpg", stat: "Hands", teaser: "Holding your hand and walking next to you. I didn’t want that walk to ever end.", cards: ["🤝", "🚶‍♂️", "🚶‍♀️", "💙"], bg: "#ff8fb8", ink: "#040a2c" },
   { id: "m4", name: "Moment 04", stat: "Real", teaser: "Hearing your voice without a phone in between. It sounds even better in person.", cards: ["🎙️", "👂", "✨", "💫"], bg: "#7cc4ff", ink: "#040a2c" },
   { id: "m5", name: "Moment 05", stat: "Again", teaser: "Already counting the days until I get to do all of it again.", cards: ["📅", "⏳", "🤞", "🫶"], bg: "#0a1a5c", ink: "#ffe6ad" },
 ];
@@ -27,7 +27,7 @@ export const frames = {
  */
 export type AboutBit = string | { b: string; s?: string };
 export const aboutHer: AboutBit[][] = [
-  ["She specialises in", { b: "stealing my hoodies", s: "🧥" }, "and is known for her", { b: "unique style", s: "💅" }, "of replying", { b: "“hmm”", s: "😶" }, "to my longest messages."],
+  ["She specialises in", { b: "roasting me daily", s: "🔥" }, "and is known for her", { b: "sarcastic sad face", s: "🥺" }, "the signature move that wins every argument, followed by", { b: "that all-teeth grin.", s: "😁" }],
   ["Her smile boosts", { b: "my whole day", s: "☀️" }, "and her eyes have been seen", { b: "ruining me", s: "👀" }, "on video calls, voice notes & late-night chats", { b: "since 2018.", s: "💙" }],
 ];
 

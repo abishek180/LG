@@ -13,7 +13,6 @@ import DoesToMe from "@/components/sections/us/DoesToMe";
 import LoveSlot from "@/components/sections/us/LoveSlot";
 import Survived from "@/components/sections/us/Survived";
 import KissPill from "@/components/sections/us/KissPill";
-import PhotoStack from "@/components/sections/us/PhotoStack";
 import HotWheels from "@/components/sections/us/HotWheels";
 import { photos } from "@/content/us";
 import OurSky from "@/components/sections/made-for-us/OurSky";
@@ -71,7 +70,6 @@ export default function UsPage() {
         <PosterWall />
         <VelocityMarquee items={marquees.us} />
         <LittleThings kicker="12 December 2026 · Chennai" title={["Moments", "I replay"]} />
-        <PhotoStack />
         <HotWheels />
         <UsFrame id="our-sky" {...frames["our-sky"]}>
           <OurSky />
