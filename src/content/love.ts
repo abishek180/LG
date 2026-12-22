@@ -129,11 +129,11 @@ export const quiz: QuizQuestion[] = [
     q: "What am I expecting from you in 2027?",
     options: [
       { label: "A PS6", correct: false, reply: "Already got the PS5 from you. 🎮" },
-      { label: "Xbox Series X", correct: true },
+      { label: "The DOOMBOX Xbox", correct: true },
       { label: "A second controller", correct: false, reply: "That's for 2026. Still waiting. 😏" },
       { label: "Nothing", correct: false, reply: "LIES. 😂" },
     ],
-    win: "Xbox Series X, 2027. Noted, right? 😌",
+    win: "The DOOMBOX, 2027. Noted, right? 😌",
   },
   {
     q: "Last one. Will you stay with me forever?",
@@ -328,14 +328,14 @@ export const xbox = {
   title: ["Next level:", "2027"],
   lines: [
     "No pressure, Chellakutty…",
-    "but I'm expecting an Xbox Series X in 2027. 😇",
-    "This is not a hint. This is a very loud, very clear, very official hint.",
+    "but I'm expecting the DOOMBOX in 2027: the Avengers: Doomsday Xbox Series X. 😇",
+    "There's only ONE in the world and it's won in a sweepstakes ending 31 December… so start entering, my love. 😏",
   ],
   wishlist: [
     { item: "PS5", done: true },
     { item: "GTA 6", done: true },
     { item: "Second controller (you know why 😏)", done: false },
-    { item: "Xbox Series X · 2027", done: false },
+    { item: "DOOMBOX · Doomsday edition · 2027", done: false },
   ],
   terms: "*Terms & conditions: gift must be delivered in person, with a hug. Shipping not accepted.",
 };
@@ -352,4 +352,11 @@ export const letter = {
   ],
   signoff: "Forever yours,",
   signature: "Your Baby 💙",
+};
+
+/** Eyes section: after the drawing, her real eyes are revealed */
+export const eyesReal = {
+  src: "/photos/her-eyes.jpg",
+  cap: "The real ones. 💙",
+  sub: "Still my favourite place in the whole world.",
 };

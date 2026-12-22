@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { eyesLines } from "@/content/love";
+import { eyesLines, eyesReal } from "@/content/love";
 
 const ALMOND = "M12 70 C 60 6, 180 6, 228 70 C 180 130, 60 130, 12 70 Z";
 const HEART_PUPIL = "M120 82 C 104 72, 104 58, 113 57 C 117 56.5, 119.5 59, 120 61.5 C 120.5 59, 123 56.5, 127 57 C 136 58, 136 72, 120 82 Z";
@@ -176,16 +176,21 @@ export default function Eyes() {
 
   useGSAP(
     () => {
+      // set once the timeline is built (the callback below can fire before that)
+      let realAt = Infinity;
+      let loveAt = Infinity;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: "+=260%",
+          end: "+=430%",
           scrub: 1,
           pin: true, anticipatePin: 1,
           onUpdate: (self) => {
-            openRef.current = self.progress > 0.3;
-            const on = self.progress > 0.86;
+            const t = self.progress * (self.animation?.duration() ?? 0);
+            // blinking only while the drawn eyes are open on stage
+            openRef.current = t > 0.8 && t < realAt;
+            const on = t > loveAt;
             if (on !== loveRef.current) {
               loveRef.current = on;
               setLove(on);
@@ -205,6 +210,23 @@ export default function Eyes() {
           .to(`.eye-line-${i}`, { opacity: i === eyesLines.length - 1 ? 1 : 0, y: -30, duration: 0.3 }, 0.7 + i * 0.45 + 0.4);
       });
       tl.fromTo(".eyes-final", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }, ">");
+      loveAt = tl.duration() - 0.9;
+
+      // ── the real eyes ──────────────────────────────────────────
+      // 1. the drawing blinks shut  2. we dive into it  3. dark eyelids part
+      //    to reveal her real eyes, blurred → sharp, like opening your eyes
+      realAt = tl.duration() + 0.2;
+      tl.addLabel("real", realAt)
+        .to(".eyes-final, .eyes-lines, .eyes-title", { opacity: 0, y: -20, duration: 0.3 }, "real")
+        .to(".eye .lid, .eye .lashes", { scaleY: 0.04, svgOrigin: "120 70", duration: 0.3, ease: "power2.in" }, "real")
+        .to(".eyes-wrap", { scale: 6, opacity: 0, duration: 0.7, ease: "power2.in" }, "real+=0.25")
+        .fromTo(".eyes-real", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, "real+=0.55")
+        .fromTo(".real-lid-top", { yPercent: 0 }, { yPercent: -101, duration: 0.9, ease: "power2.inOut" }, "real+=0.85")
+        .fromTo(".real-lid-bottom", { yPercent: 0 }, { yPercent: 101, duration: 0.9, ease: "power2.inOut" }, "real+=0.85")
+        .fromTo(".real-photo", { scale: 1.35, filter: "blur(16px) brightness(0.6)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 1.1, ease: "power2.out" }, "real+=0.85")
+        .fromTo(".real-cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.4 }, "real+=1.6")
+        // slow drift while she looks
+        .to(".real-photo", { scale: 1.06, duration: 0.8, ease: "none" }, ">");
     },
     { scope: root },
   );
@@ -253,7 +275,7 @@ export default function Eyes() {
         <Eye id="r" love={love} />
       </div>
 
-      <div className="absolute inset-x-0 bottom-[10vh] grid place-items-center px-[4vw] text-center">
+      <div className="eyes-lines absolute inset-x-0 bottom-[10vh] grid place-items-center px-[4vw] text-center">
         {eyesLines.map((l, i) => (
           <p key={i} className={`eye-line-${i} col-start-1 row-start-1 font-funky text-[8vw] leading-tight text-white opacity-0 drop-shadow-[0_4px_24px_#040a2c] md:text-[4vw]`}>
             {l}
@@ -264,6 +286,20 @@ export default function Eyes() {
       <p className="eyes-final absolute inset-x-0 bottom-[3.5vh] text-center text-sm font-medium text-ice/80 opacity-0 md:text-base">
         (tap them. go on. they&apos;re yours anyway 💙)
       </p>
+
+      {/* her real eyes, revealed by two eyelids parting */}
+      <div className="eyes-real invisible absolute inset-0 z-30 grid place-items-center overflow-hidden bg-[#040a2c] opacity-0" onPointerDown={burst}>
+        <div className="absolute left-1/2 top-1/2 w-[112%] -translate-x-1/2 -translate-y-1/2 overflow-hidden md:w-[94%] md:rounded-[1.6rem] md:border-[5px] md:border-white/80">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={eyesReal.src} alt="Her eyes" loading="lazy" decoding="async" className="real-photo will-move block aspect-[2802/899] w-full object-cover" />
+        </div>
+        <div className="real-lid-top absolute inset-x-[-10%] top-0 h-1/2 rounded-b-[50%] bg-[#040a2c] shadow-[0_10px_40px_rgba(0,0,0,0.6)]" />
+        <div className="real-lid-bottom absolute inset-x-[-10%] bottom-0 h-1/2 rounded-t-[50%] bg-[#040a2c] shadow-[0_-10px_40px_rgba(0,0,0,0.6)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-[9vh] px-[4vw] text-center md:bottom-[7vh]">
+          <p className="real-cap font-funky text-[9vw] leading-tight text-white drop-shadow-[0_4px_24px_#040a2c] md:text-[4vw]">{eyesReal.cap}</p>
+          <p className="real-cap mt-2 text-sm font-medium text-ice/80 md:text-lg">{eyesReal.sub}</p>
+        </div>
+      </div>
     </section>
   );
 }
