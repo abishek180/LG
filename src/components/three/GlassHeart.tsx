@@ -8,7 +8,8 @@ import { markLoaded } from "@/lib/loading";
 import { Environment, Float, Lightformer, PerformanceMonitor } from "@react-three/drei";
 
 /** Shared, mutable values written by GSAP and read every frame. */
-export const heartState = { progress: 0, pointerX: 0, pointerY: 0 };
+/** pop: 0 → 1 when the hero unicorn bursts the heart (swells while it fades out) */
+export const heartState = { progress: 0, pointerX: 0, pointerY: 0, pop: 0 };
 
 function useHeartGeometry(lite: boolean) {
   return useMemo(() => {
@@ -59,7 +60,7 @@ function Heart({ lite }: { lite: boolean }) {
     const beat = 1 + Math.pow(Math.max(0, Math.sin(t * 2.4)), 12) * 0.06;
     // Shrink on narrow (portrait) screens so the name stays readable
     const fit = Math.min(1, state.viewport.width / 6.5);
-    m.scale.setScalar((1 + progress * 0.9) * beat * fit);
+    m.scale.setScalar((1 + progress * 0.9) * beat * fit * (1 + heartState.pop * 0.7));
   });
 
   return (

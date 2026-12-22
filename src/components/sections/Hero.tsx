@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { heartState } from "@/components/three/GlassHeart";
 import { whenRevealed } from "@/lib/loading";
 import { her } from "@/content/love";
+import Butterfly from "./home/Butterfly";
 
 const GlassHeart = dynamic(() => import("@/components/three/GlassHeart"), { ssr: false });
 
@@ -99,8 +100,14 @@ export default function Hero() {
 
       {/* 3D heart */}
       <div className="hero-canvas absolute inset-0 z-10">
-        <GlassHeart />
+        {/* inner wrapper so the butterfly burst can fade it without fighting the scroll fade */}
+        <div className="hero-heart-inner h-full w-full">
+          <GlassHeart />
+        </div>
       </div>
+
+      {/* blue butterfly with a star & heart tail; bursts the heart on scroll */}
+      <Butterfly />
 
       <p className="hero-whisper pointer-events-none absolute inset-x-0 top-[18vh] z-20 text-center font-funky text-[8vw] text-royal opacity-0 md:text-[4.5vw]">
         hi, my love 💙
