@@ -131,10 +131,19 @@ export const christmas = {
     signoff: "Merry Christmas, my Chellakutty.",
     signature: "Your Baby 💙",
   },
+  /** last present: a diamond ring that slides onto her hand */
   present: {
-    hint: "Tap the present to open it",
-    taps: ["Harder! 🎁", "Almost… 🎀", "One more! ✨"],
-    reveal: "It's me. Forever yours.",
-    sub: "No returns. No exchange. Merry Christmas 🎄💙",
+    hint: "One last present… scroll to open 🎁",
+    reveal: "For you, my love 💍",
+    revealSub: "Every sparkle of it is yours.",
+    onHand: "Perfect fit. Just like us.",
+    onHandSub: "One day, this one will be real. 💙",
+  },
+  /** gold shower (because she asked for gold 😏) */
+  gold: {
+    kicker: "You asked for gold…",
+    title: ["Gold", "for my girl"],
+    sub: "Grab them, throw them, stack them. They're all yours. (The real ones are coming 😉)",
+    more: "More gold ✨",
   },
 };

@@ -11,6 +11,8 @@ import SnowNight from "@/components/sections/christmas/SnowNight";
 import GiftWall from "@/components/sections/christmas/GiftWall";
 import TreeDecorate from "@/components/sections/christmas/TreeDecorate";
 import ChristmasLetter from "@/components/sections/christmas/ChristmasLetter";
+import RingReveal from "@/components/sections/christmas/RingReveal";
+import GoldShower from "@/components/sections/christmas/GoldShower";
 import { dividers, marquees, occasionHero } from "@/content/occasions";
 
 export const metadata: Metadata = { title: "Merry Christmas, Chellakutty 🎄" };
@@ -69,6 +71,8 @@ export default function ChristmasPage() {
         <TreeDecorate />
         <ChapterTitle {...d.letter} />
         <ChristmasLetter />
+        <RingReveal />
+        <GoldShower />
         <NextPage from="/christmas" />
       </ChristmasGate>
     </main>
