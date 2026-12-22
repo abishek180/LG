@@ -113,7 +113,7 @@ export default function SmileUnlock() {
     } catch {
       stop.current();
       setPhase("error");
-      setMsg("Camera not available. That's okay. Tap below 💙");
+      setMsg("Camera not available 😢 Allow the camera and try again");
     }
   };
 
@@ -121,7 +121,6 @@ export default function SmileUnlock() {
     <section ref={root} className="relative w-full overflow-hidden bg-[radial-gradient(70%_60%_at_50%_40%,#14287a,#081443_60%,#040a2c)] px-[4vw] py-[12vh] text-center text-white">
       <p className="su-in text-xs font-semibold uppercase tracking-[0.4em] text-gold md:text-sm">Made only for us</p>
       <h2 className="su-in mt-2 font-funky text-[11vw] leading-none md:text-[5vw]">{smile.title}</h2>
-      <p className="su-in mx-auto mt-4 max-w-xl text-base text-ice/75 md:text-lg">{smile.intro}</p>
 
       <div className="su-in su-frame relative mx-auto mt-[6vh] aspect-square w-[72vw] max-w-[420px]">
         {/* smile progress ring */}
@@ -159,9 +158,6 @@ export default function SmileUnlock() {
             className="rounded-full bg-[linear-gradient(135deg,#ffe6ad,#f5c56b)] px-7 py-3.5 font-bold text-ink shadow-[0_12px_40px_-12px_#f5c56b] transition hover:scale-105 disabled:opacity-60"
           >
             {phase === "loading" ? "Loading…" : phase === "watching" ? "Watching for your smile…" : "📷 Turn on camera"}
-          </button>
-          <button onClick={unlock} className="glass rounded-full px-6 py-3.5 font-semibold text-white">
-            🙈 Camera shy? Tap here
           </button>
         </div>
       ) : (

@@ -129,7 +129,6 @@ export default function Heartbeat() {
       <p className={`mt-2 text-sm uppercase tracking-[0.3em] transition-opacity ${holding ? "text-[#ff8fb8] opacity-100" : "opacity-0"}`}>
         <span ref={bpmRef}>72</span> bpm · for you
       </p>
-      <p className="mt-4 text-xs text-ice/50">Best with sound on · phones vibrate on Android</p>
     </section>
   );
 }

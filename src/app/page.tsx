@@ -21,7 +21,6 @@ import VelocityMarquee from "@/components/mv/VelocityMarquee";
 import ChapterTitle from "@/components/mv/ChapterTitle";
 import HomeFrame from "@/components/mv/HomeFrame";
 import CurtainFooter from "@/components/mv/CurtainFooter";
-import PosterWall from "@/components/sections/us/PosterWall";
 import LittleThings from "@/components/sections/us/LittleThings";
 import DaysCounter from "@/components/sections/home/DaysCounter";
 import Talents from "@/components/sections/home/Talents";
@@ -65,7 +64,6 @@ export default function Home() {
         <HomeFrame>
           <Eyes />
         </HomeFrame>
-        <PosterWall />
 
         <ChapterTitle light id="ch-games" {...d.games} />
         <CatchHearts />
