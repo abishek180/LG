@@ -40,9 +40,7 @@ export const doesToMe = {
   lines: [
     { t: "Makes me smile", s: "😊" },
     { t: "Owns my heart", s: "💙" },
-    { t: "Steals my food", s: "🍕" },
     { t: "Calms my mind", s: "🌙" },
-    { t: "Ignores my calls", s: "📵" },
     { t: "Loves me anyway", s: "🫶" },
   ],
 };
