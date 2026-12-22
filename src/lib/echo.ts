@@ -10,6 +10,7 @@ const io = typeof window !== "undefined" ? new IntersectionObserver((es) => es.f
 let v = 0;
 let lastY = 0;
 let users = 0;
+let lastS = "0.00";
 
 const tick = () => {
   const y = window.scrollY;
@@ -18,6 +19,8 @@ const tick = () => {
   v += (dy - v) * 0.12;
   if (Math.abs(v) < 0.02) v = 0;
   const s = v.toFixed(2);
+  if (s === lastS) return;
+  lastS = s;
   visible.forEach((el) => el.style.setProperty("--v", s));
 };
 
@@ -37,6 +40,7 @@ export const scrollVelocity = () => v;
 export function trackEcho(el: HTMLElement) {
   start();
   io?.observe(el);
+  el.style.setProperty("--v", lastS);
   return () => {
     io?.unobserve(el);
     visible.delete(el);

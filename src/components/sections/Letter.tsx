@@ -10,7 +10,7 @@ import { letter } from "@/content/love";
 
 const GAMES = [
   { id: "#game-catch", name: "Catch my heart" },
-  { id: "#game-quiz", name: "The very serious quiz" },
+  { id: "#game-quiz", name: "The impossible quiz" },
   { id: "#game-memory", name: "Match our things" },
 ];
 

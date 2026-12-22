@@ -5,9 +5,9 @@
 
 /** Horizontal strip on Just us: moments from 12 December I keep replaying */
 export const littleThings = [
-  { id: "m1", name: "Moment 01", stat: "0 km", teaser: "The first second I saw you, eight years of 900 km just… disappeared.", cards: ["🚆", "📍", "😳", "💙"], bg: "#1f3cff", ink: "#eef4ff" },
-  { id: "m2", name: "Moment 02", stat: "Shy", teaser: "You smiled at the ground. I smiled at you. Neither of us knew what to say.", cards: ["🙈", "😊", "☺️", "💛"], bg: "#f5c56b", ink: "#040a2c" },
-  { id: "m3", name: "Moment 03", stat: "Hug", teaser: "Our first hug. I didn’t want to let go. Honestly, I still haven’t.", cards: ["🫂", "🤍", "🥹", "💙"], bg: "#ff8fb8", ink: "#040a2c" },
+  { id: "m1", name: "Moment 01", photo: "/photos/selfie-mall.jpg", stat: "0 km", teaser: "The first second I saw you, eight years of 900 km just… disappeared.", cards: ["🚆", "📍", "😳", "💙"], bg: "#1f3cff", ink: "#eef4ff" },
+  { id: "m2", name: "Moment 02", photo: "/photos/mirror.jpg", stat: "Shy", teaser: "You smiled at the ground. I smiled at you. Neither of us knew what to say.", cards: ["🙈", "😊", "☺️", "💛"], bg: "#f5c56b", ink: "#040a2c" },
+  { id: "m3", name: "Moment 03", photo: "/photos/selfie-store.jpg", stat: "Hug", teaser: "Our first hug. I didn’t want to let go. Honestly, I still haven’t.", cards: ["🫂", "🤍", "🥹", "💙"], bg: "#ff8fb8", ink: "#040a2c" },
   { id: "m4", name: "Moment 04", stat: "Real", teaser: "Hearing your voice without a phone in between. It sounds even better in person.", cards: ["🎙️", "👂", "✨", "💫"], bg: "#7cc4ff", ink: "#040a2c" },
   { id: "m5", name: "Moment 05", stat: "Again", teaser: "Already counting the days until I get to do all of it again.", cards: ["📅", "⏳", "🤞", "🫶"], bg: "#0a1a5c", ink: "#ffe6ad" },
 ];
@@ -117,4 +117,40 @@ export const wallNotes: WallNote[] = [
   { kind: "word", text: "2018", bg: "#7cc4ff", ink: "#040a2c" },
   { kind: "note", text: "You + me = ∞", bg: "#1f3cff", ink: "#eef4ff" },
   { kind: "emoji", text: "🧥", sub: "Hoodie thief", bg: "#ffe6ad", ink: "#040a2c" },
+];
+
+// ─────────────────────────────────────────────────────────────
+// Our real photos (12 Dec 2026, Chennai) and her Hot Wheels gift
+// ─────────────────────────────────────────────────────────────
+export type Photo = { src: string; caption: string; sticker: string; pos?: string };
+export const photos: Photo[] = [
+  { src: "/photos/selfie-store.jpg", caption: "Twinning without planning 🖤🤍", sticker: "📸", pos: "50% 30%" },
+  { src: "/photos/mirror.jpg", caption: "Our first mirror selfie", sticker: "🪞", pos: "50% 35%" },
+  { src: "/photos/selfie-mall.jpg", caption: "12.12.2026 · 0 km", sticker: "💙", pos: "50% 30%" },
+  { src: "/photos/hotwheels.jpg", caption: "She bought me Hot Wheels F1 🏎️ (best gift ever)", sticker: "🏁", pos: "50% 45%" },
+];
+
+export const photoStack = {
+  kicker: "12 December 2026 · Chennai",
+  title: ["Proof", "we met"] as [string, string],
+};
+
+export const hotWheels = {
+  kicker: "Pit stop",
+  title: ["She got me", "Hot Wheels"] as [string, string],
+  lines: [
+    "Five Formula 1 cars. One very happy boy. 🏎️",
+    "Thank you for remembering the little kid in me, Chellakutty.",
+    "I'm not opening the box. Ever. It's a museum piece now.",
+  ],
+};
+
+/** Extra memories that only live on Our wall (plus all of `photos` above) */
+export const wallPhotos: Photo[] = [
+  ...photos,
+  { src: "/photos/icecream-1.jpg", caption: "Ice cream date 🍦", sticker: "🍦", pos: "50% 30%" },
+  { src: "/photos/metro.jpg", caption: "Metro selfie, way back when 🚇", sticker: "🚇", pos: "50% 35%" },
+  { src: "/photos/spider-cases.jpg", caption: "Matching cases: Miles & Gwen 🕷️", sticker: "🕸️", pos: "50% 50%" },
+  { src: "/photos/icecream-2.jpg", caption: "One more, because you looked cute 🙈", sticker: "📸", pos: "50% 30%" },
+  { src: "/photos/mirror-2.jpg", caption: "Mirror selfie, take two 🪞", sticker: "🪞", pos: "50% 35%" },
 ];

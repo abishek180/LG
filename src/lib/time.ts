@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { PREVIEW_LOCKED_PAGES } from "@/content/occasions";
 
 /**
  * Shared ticking clock (one interval for the whole app).
@@ -38,7 +39,7 @@ export function canPeek() {
 }
 
 export function isUnlocked(unlocks: string | undefined, at: number) {
-  if (!unlocks) return true;
+  if (!unlocks || PREVIEW_LOCKED_PAGES) return true;
   if (!at) return false;
   return at >= new Date(unlocks).getTime() || canPeek();
 }

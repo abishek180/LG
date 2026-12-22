@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import EchoText from "./EchoText";
 import SliceText from "./SliceText";
 import { whenRevealed } from "@/lib/loading";
+import { useInView } from "@/lib/useInView";
 import { ordinal, useYearsTogether } from "@/lib/anniversary";
 
 type Sticker = { e: string; bg: string; className: string };
@@ -32,14 +33,16 @@ const fit = (word: string) => `${Math.min(19, 92 / (Math.max(1, word.length) * 0
 export default function MegaHero({ words, left, right, cards, frame, stickers = [] }: Props) {
   const root = useRef<HTMLElement>(null);
   const [idx, setIdx] = useState(0);
+  const inView = useInView(root, "0px");
   const years = useYearsTogether();
   const fill = (s: string) => s.replace("{years}", String(years)).replace("{ordinal}", ordinal(years));
 
   // cards flip by themselves…
   useEffect(() => {
+    if (!inView) return;
     const t = window.setInterval(() => setIdx((i) => (i + 1) % cards.length), 1500);
     return () => clearInterval(t);
-  }, [cards.length]);
+  }, [cards.length, inView]);
 
   // …with a little pop each time
   useEffect(() => {

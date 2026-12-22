@@ -55,45 +55,93 @@ export const eyesLines = [
   "to the way your eyes look at me.",
 ];
 
-/** Funny quiz: every road leads to "you love me" */
-export type QuizOption = { label: string; correct: boolean; reply: string; runaway?: boolean };
-export const quiz: { q: string; options: QuizOption[] }[] = [
+/**
+ * The impossible quiz about us: 12 s per question, 3 lives, options shuffle.
+ * "{days}" / "{days±n}" are filled in live with our real day count.
+ */
+export type QuizOption = { label: string; correct: boolean; reply?: string; runaway?: boolean };
+export type QuizQuestion = { q: string; hint?: string; options: QuizOption[]; win: string };
+export const quiz: QuizQuestion[] = [
   {
-    q: "Do you love me?",
+    q: "When did our story start?",
     options: [
-      { label: "Yes 💙", correct: true, reply: "You don't have an option. You only have one choice: love me. 😌" },
-      { label: "Yes 💙", correct: true, reply: "You don't have an option. You only have one choice: love me. 😌" },
+      { label: "9 Dec 2018", correct: true },
+      { label: "12 Dec 2018", correct: false, reply: "12 December is when we MET, silly. 😤" },
+      { label: "9 Nov 2018", correct: false, reply: "A whole month early? Wow. 🙄" },
+      { label: "9 Dec 2019", correct: false, reply: "You just deleted a year of us. 😭" },
     ],
+    win: "Correct. The best day of my life. 💙",
   },
   {
-    q: "Who is your baby?",
+    q: "Spell my favourite name for you.",
+    hint: "Look very carefully 👀",
     options: [
-      { label: "You 👶", correct: true, reply: "Correct! Your one and only baby. No refunds. 🍼" },
-      { label: "Only you 👶", correct: true, reply: "Correct! Your one and only baby. No refunds. 🍼" },
+      { label: "Chelakutty", correct: false, reply: "One L?? Who is that girl? 😤" },
+      { label: "Chellakutty", correct: true },
+      { label: "Chellakuty", correct: false, reply: "Missing a T. Missing my love. 😒" },
+      { label: "Chellakkutty", correct: false, reply: "Too many K's, too little attention. 😂" },
     ],
+    win: "Perfect spelling. Perfect girl. ✨",
   },
   {
-    q: "How much do you love me?",
+    q: "Chennai ↔ Kanyakumari. How far apart are we?",
     options: [
-      { label: "A lot", correct: false, reply: "\"A lot\"?? Wrong. Try again but with more love. 😤" },
-      { label: "Infinity", correct: false, reply: "Close… but I love you more than infinity, so you have to match. 🙄" },
-      { label: "Infinity + 1", correct: true, reply: "PERFECT. That's my girl. 💙" },
+      { label: "600 km", correct: false, reply: "It FEELS longer than that. 😩" },
+      { label: "900 km", correct: true },
+      { label: "1,200 km", correct: false, reply: "Don't make it worse! 😭" },
+      { label: "0 km", correct: false, reply: "Only on 12.12.2026. 🥹 Normally: more." },
     ],
+    win: "900 km. And I'd still run all of it. 🏃‍♂️",
   },
   {
-    q: "Will you stay with me forever?",
+    q: "Tap the one that is NOT true.",
+    hint: "Read the question twice 😏",
     options: [
-      { label: "Yes, forever 💍", correct: true, reply: "Good. Because I wasn't going to let you go anyway. 🔒" },
+      { label: "You love me", correct: false, reply: "That's TRUE. Read again, genius. 😌" },
+      { label: "I'm your baby", correct: false, reply: "Also true. Very true. 🍼" },
+      { label: "I always win our fights", correct: true },
+      { label: "You're beautiful", correct: false, reply: "Scientifically true. Try again. 💙" },
+    ],
+    win: "Correct. YOU always win. (with that sad face 🥺)",
+  },
+  {
+    q: "How many Hot Wheels F1 cars did you gift me?",
+    options: [
+      { label: "3", correct: false, reply: "You forgot two cars?! 😱" },
+      { label: "4", correct: false, reply: "So close. Count again. 🏎️" },
+      { label: "5", correct: true },
+      { label: "6", correct: false, reply: "I wish! 😂 (hint hint)" },
+    ],
+    win: "Five! Still in the box. Museum piece. 🏁",
+  },
+  {
+    q: "Exactly how many days have we been together?",
+    hint: "Every day counts 😤",
+    options: [
+      { label: "{days-1}", correct: false, reply: "You missed TODAY? 😭" },
+      { label: "{days}", correct: true },
+      { label: "{days+10}", correct: false, reply: "Adding days now? Cute, but wrong. 😂" },
+      { label: "{days-30}", correct: false, reply: "A whole month missing! 😩" },
+    ],
+    win: "Every single day. Counted. 💙",
+  },
+  {
+    q: "What am I expecting from you in 2027?",
+    options: [
+      { label: "A PS6", correct: false, reply: "Already got the PS5 from you. 🎮" },
+      { label: "Xbox Series X", correct: true },
+      { label: "A second controller", correct: false, reply: "That's for 2026. Still waiting. 😏" },
+      { label: "Nothing", correct: false, reply: "LIES. 😂" },
+    ],
+    win: "Xbox Series X, 2027. Noted, right? 😌",
+  },
+  {
+    q: "Last one. Will you stay with me forever?",
+    options: [
+      { label: "Yes, forever 💍", correct: true },
       { label: "No", correct: false, runaway: true, reply: "How did you even click that? 😳" },
     ],
-  },
-  {
-    q: "If I'm angry, what will you do?",
-    options: [
-      { label: "Kiss you 😘", correct: true, reply: "…I'm not angry anymore. Never was. 🥹" },
-      { label: "Hug you 🤗", correct: true, reply: "…I'm not angry anymore. Never was. 🥹" },
-      { label: "Both, obviously", correct: true, reply: "Genius answer. 10/10. I'm melting. 🫠" },
-    ],
+    win: "Good. Because I wasn't going to let you go anyway. 🔒",
   },
 ];
 

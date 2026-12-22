@@ -13,6 +13,9 @@ import DoesToMe from "@/components/sections/us/DoesToMe";
 import LoveSlot from "@/components/sections/us/LoveSlot";
 import Survived from "@/components/sections/us/Survived";
 import KissPill from "@/components/sections/us/KissPill";
+import PhotoStack from "@/components/sections/us/PhotoStack";
+import HotWheels from "@/components/sections/us/HotWheels";
+import { photos } from "@/content/us";
 import OurSky from "@/components/sections/made-for-us/OurSky";
 import SmileUnlock from "@/components/sections/made-for-us/SmileUnlock";
 import Heartbeat from "@/components/sections/made-for-us/Heartbeat";
@@ -43,9 +46,13 @@ export default function UsPage() {
           words={hero.words as [string, string]}
           left={hero.left}
           right={hero.right}
-          cards={CARDS.map((c) => (
-            <EmojiCard key={c.label} {...c} />
-          ))}
+          cards={[
+            ...photos.slice(0, 3).map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.src} decoding="async" src={p.src} alt={p.caption} className="h-full w-full object-cover" style={{ objectPosition: p.pos }} />
+            )),
+            ...CARDS.map((c) => <EmojiCard key={c.label} {...c} />),
+          ]}
           stickers={[
             { e: "🫶", bg: "#1f3cff", className: "left-[8%] top-[30%] h-[15vw] w-[15vw] text-[7vw] md:left-[42%] md:top-[18%] md:h-[6vw] md:w-[6vw] md:text-[3vw]" },
             { e: "📍", bg: "#f5c56b", className: "bottom-[16%] right-[10%] h-[14vw] w-[14vw] text-[6.5vw] md:bottom-[14%] md:right-[40%] md:h-[5.5vw] md:w-[5.5vw] md:text-[2.6vw]" },
@@ -64,6 +71,8 @@ export default function UsPage() {
         <PosterWall />
         <VelocityMarquee items={marquees.us} />
         <LittleThings kicker="12 December 2026 · Chennai" title={["Moments", "I replay"]} />
+        <PhotoStack />
+        <HotWheels />
         <UsFrame id="our-sky" {...frames["our-sky"]}>
           <OurSky />
         </UsFrame>

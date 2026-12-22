@@ -6,14 +6,30 @@ import { POSTERS } from "@/components/ui/FunkyPosters";
 import EchoText from "@/components/mv/EchoText";
 import SliceText from "@/components/mv/SliceText";
 import { whenRevealed } from "@/lib/loading";
-import { wallNotes, type WallNote } from "@/content/us";
+import { wallNotes, wallPhotos, type Photo, type WallNote } from "@/content/us";
 
-type Item = { note: WallNote } | { poster: number };
+type Item = { note: WallNote } | { poster: number } | { photo: Photo };
 // notes with a poster after every two
-const ITEMS: Item[] = wallNotes.flatMap((note, i) => (i % 2 ? [{ note }, { poster: Math.floor(i / 2) % POSTERS.length }] : [{ note }]));
+// notes, a poster after every two, and one of our real photos after every two (all 9 appear)
+const ITEMS: Item[] = wallNotes.flatMap((note, i) => {
+  const out: Item[] = [{ note }];
+  if (i % 2) out.push({ poster: Math.floor(i / 2) % POSTERS.length });
+  else out.push({ photo: wallPhotos[(i / 2) % wallPhotos.length] });
+  return out;
+});
 const TILT = [-3, 2, -1.5, 3, -2.5, 1];
 
 function TileBody({ item, big = false }: { item: Item; big?: boolean }) {
+  if ("photo" in item) {
+    // polaroid: photo + handwritten caption
+    return (
+      <div className="flex h-full w-full flex-col bg-white p-[6%] pb-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img loading="lazy" decoding="async" src={item.photo.src} alt={item.photo.caption} draggable={false} className="min-h-0 w-full flex-1 rounded-[0.4rem] object-cover" style={{ objectPosition: item.photo.pos }} />
+        <span className="block py-[6%] text-center font-funky leading-tight text-ink" style={{ fontSize: big ? "1.9em" : "0.95em" }}>{item.photo.caption}</span>
+      </div>
+    );
+  }
   if ("poster" in item) {
     const P = POSTERS[item.poster];
     return <P />;
@@ -53,7 +69,10 @@ export default function DragWall() {
     const size = () => {
       const tile = window.innerWidth < 768 ? 0.44 : 0.17;
       const cw = window.innerWidth * tile;
-      setGrid({ cols: Math.ceil(window.innerWidth / cw) + 2, rows: Math.ceil(window.innerHeight / (cw * 1.25)) + 3 });
+      // enough tiles that every note, poster and photo is on the wall at least once
+      const cols = Math.ceil(window.innerWidth / cw) + 2;
+      const rows = Math.max(Math.ceil(window.innerHeight / (cw * 1.25)) + 3, Math.ceil(ITEMS.length / cols));
+      setGrid({ cols, rows });
     };
     size();
     window.addEventListener("resize", size);
@@ -162,7 +181,8 @@ export default function DragWall() {
     <>
       <div ref={root} data-cursor="DRAG" className="absolute inset-0 cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing">
         {Array.from({ length: count }, (_, i) => {
-          const idx = (i * 7 + Math.floor(i / grid.cols) * 3) % ITEMS.length;
+          // 7 is coprime with the item count, so the first ITEMS.length tiles show every item once
+          const idx = (i * 7) % ITEMS.length;
           return (
             <div key={i} data-item={idx} className="dw-tile will-move absolute left-0 top-0 p-[0.6vw]" style={{ width: `${window.innerWidth < 768 ? 44 : 17}vw`, aspectRatio: "4 / 5" }}>
               <div

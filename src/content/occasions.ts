@@ -11,6 +11,12 @@ export type SitePage = {
   unlocks?: string;
 };
 
+/**
+ * Preview switch: true opens every locked page right now (Christmas) so you can
+ * check it. Set back to false to lock it again until its date.
+ */
+export const PREVIEW_LOCKED_PAGES = false;
+
 export const pages: SitePage[] = [
   { href: "/", label: "Home", sticker: "💙", caption: "Where it all starts" },
   { href: "/anniversary", label: "Anniversary", sticker: "💍", caption: "9 Dec · our anniversary" },

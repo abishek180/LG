@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import EchoText from "@/components/mv/EchoText";
+import { useInView } from "@/lib/useInView";
 import { littleThings } from "@/content/us";
 
-type Thing = { id: string; name: string; cards: string[]; bg: string; ink: string; stat?: string; teaser?: string };
+type Thing = { id: string; name: string; cards: string[]; bg: string; ink: string; stat?: string; teaser?: string; photo?: string };
 
 /**
  * "OUR LITTLE THINGS": a featured-work title with TV + GO! stickers, then the
@@ -16,11 +17,13 @@ type Thing = { id: string; name: string; cards: string[]; bg: string; ink: strin
 export default function LittleThings({ items = littleThings, kicker = "Our best bits", title = ["Our little", "things"] }: { items?: Thing[]; kicker?: string; title?: [string, string] }) {
   const root = useRef<HTMLElement>(null);
   const [tick, setTick] = useState(0);
+  const inView = useInView(root);
 
   useEffect(() => {
+    if (!inView) return;
     const t = window.setInterval(() => setTick((n) => n + 1), 700);
     return () => clearInterval(t);
-  }, []);
+  }, [inView]);
 
   useGSAP(
     () => {
@@ -81,7 +84,10 @@ export default function LittleThings({ items = littleThings, kicker = "Our best 
                 className="absolute -right-[40vw] top-1/2 z-0 grid aspect-[4/5] w-[34vw] -translate-y-1/2 rotate-[5deg] grid-cols-2 gap-[6%] rounded-2xl border-4 border-ink p-[9%] shadow-[8px_10px_0_rgba(4,10,44,0.25)] transition-transform duration-500 group-hover:rotate-[-3deg] group-hover:scale-105 md:-right-[20vw] md:w-[17vw]"
                 style={{ background: t.bg }}
               >
-                {t.cards.map((c, k) => (
+                {t.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img loading="lazy" decoding="async" src={t.photo} alt="" className="col-span-2 row-span-2 h-full w-full rounded-xl border-[3px] border-white object-cover" />
+                ) : t.cards.map((c, k) => (
                   <span
                     key={k}
                     className="sticker h-full w-full rounded-xl bg-white/90 text-[7vw] transition-transform duration-500 md:text-[3.2vw]"

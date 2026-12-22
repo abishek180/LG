@@ -24,8 +24,10 @@ import CurtainFooter from "@/components/mv/CurtainFooter";
 import PosterWall from "@/components/sections/us/PosterWall";
 import LittleThings from "@/components/sections/us/LittleThings";
 import DaysCounter from "@/components/sections/home/DaysCounter";
+import Talents from "@/components/sections/home/Talents";
+import PhotoStack from "@/components/sections/us/PhotoStack";
 import { her } from "@/content/love";
-import { homeDividers as d, homeIndex, loaderPhrases } from "@/content/home";
+import { homeDividers as d, homeIndex, loaderPhrases, talents } from "@/content/home";
 
 /**
  * Home: the love story, in the matvoyce theme. Every section's content is the
@@ -55,6 +57,9 @@ export default function Home() {
 
         <ChapterTitle light id="ch-reasons" {...d.reasons} />
         <Reasons />
+
+        <ChapterTitle light id="ch-talents" {...talents.divider} />
+        <Talents />
 
         <ChapterTitle light id="ch-eyes" {...d.eyes} />
         <HomeFrame>
@@ -90,6 +95,7 @@ export default function Home() {
         <HomeFrame>
           <MeetSoon />
         </HomeFrame>
+        <PhotoStack />
       </div>
 
       <CurtainFooter />
