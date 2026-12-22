@@ -10,14 +10,17 @@ import { wallNotes, wallPhotos, type Photo, type WallNote } from "@/content/us";
 
 type Item = { note: WallNote } | { poster: number } | { photo: Photo };
 // notes with a poster after every two
-// notes, a poster after every two, and one of our real photos after every two (all 9 appear)
+// each note, then (while there are some left) one of our real photos, plus a poster after every two notes
 const ITEMS: Item[] = wallNotes.flatMap((note, i) => {
   const out: Item[] = [{ note }];
+  if (i < wallPhotos.length) out.push({ photo: wallPhotos[i] });
   if (i % 2) out.push({ poster: Math.floor(i / 2) % POSTERS.length });
-  else out.push({ photo: wallPhotos[(i / 2) % wallPhotos.length] });
   return out;
 });
 const TILT = [-3, 2, -1.5, 3, -2.5, 1];
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+const STEP = [7, 11, 13, 17, 19].find((s) => gcd(s, ITEMS.length) === 1) ?? 1;
 
 function TileBody({ item, big = false }: { item: Item; big?: boolean }) {
   if ("photo" in item) {
@@ -181,8 +184,8 @@ export default function DragWall() {
     <>
       <div ref={root} data-cursor="DRAG" className="absolute inset-0 cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing">
         {Array.from({ length: count }, (_, i) => {
-          // 7 is coprime with the item count, so the first ITEMS.length tiles show every item once
-          const idx = (i * 7) % ITEMS.length;
+          // a step coprime with the item count, so the first ITEMS.length tiles show every item once
+          const idx = (i * STEP) % ITEMS.length;
           return (
             <div key={i} data-item={idx} className="dw-tile will-move absolute left-0 top-0 p-[0.6vw]" style={{ width: `${window.innerWidth < 768 ? 44 : 17}vw`, aspectRatio: "4 / 5" }}>
               <div

@@ -153,4 +153,9 @@ export const wallPhotos: Photo[] = [
   { src: "/photos/spider-cases.jpg", caption: "Matching cases: Miles & Gwen 🕷️", sticker: "🕸️", pos: "50% 50%" },
   { src: "/photos/icecream-2.jpg", caption: "One more, because you looked cute 🙈", sticker: "📸", pos: "50% 30%" },
   { src: "/photos/mirror-2.jpg", caption: "Mirror selfie, take two 🪞", sticker: "🪞", pos: "50% 35%" },
+  { src: "/photos/selfie-sunny.jpg", caption: "That smile. Brighter than the mall lights ✨", sticker: "☀️", pos: "60% 35%" },
+  { src: "/photos/metro-2.jpg", caption: "Metro selfie, round two 🚇", sticker: "🚇", pos: "50% 30%" },
+  { src: "/photos/mirror-masks.jpg", caption: "Masked up, still twinning 😷🖤", sticker: "😷", pos: "50% 35%" },
+  { src: "/photos/festive.jpg", caption: "You in that green & gold dress 😍", sticker: "💚", pos: "55% 30%" },
+  { src: "/photos/videocall-collage.jpg", caption: "Video-call screenshots I saved forever 📱", sticker: "📱", pos: "50% 45%" },
 ];
